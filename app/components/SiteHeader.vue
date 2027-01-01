@@ -6,7 +6,7 @@ const links = ['work', 'agency', 'method', 'contact']
 
 <template>
   <header id="top">
-    <a href="#work" class="brand">Group JKC</a>
+    <a href="#start" class="brand">Group JKC</a>
     <nav aria-label="Main"><a v-for="l in links" :key="l" :href="'#' + l">{{ site.ui[l] }}</a></nav>
     <span class="tools">
       <button id="pause" class="home">{{ site.rolling ? site.ui.pause : site.ui.play }}</button>
@@ -27,7 +27,7 @@ nav a:hover::after, nav a[aria-current]::after { transform: scaleX(1); transform
 .tools { display: flex; gap: 26px; justify-content: flex-end }
 .home { transition: opacity .3s }
 :global(body.away #top .home) { opacity: 0; visibility: hidden }
-:global(body:has(#intro:not([style*="none"])) #top .home) { opacity: 0; visibility: hidden }
+:global(body.start #top #listBtn) { opacity: 0; visibility: hidden }
 :global(body.deep #top) { visibility: hidden }
 @media (max-width: 833px), (max-aspect-ratio: 1/1) {
   #top { grid-template-columns: 1fr auto; padding-block: 4px }

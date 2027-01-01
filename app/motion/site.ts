@@ -126,7 +126,7 @@ export function startSite({ gsap, Lenis, text, onProject, onRoll }: Hooks) {
   addEventListener('pointerup', drop, on); addEventListener('pointercancel', drop, on)
   stage.addEventListener('click', (e: Event) => { if (moved) { e.stopPropagation(); e.preventDefault() } }, { capture: true, ...on })
   all('#nums button').forEach((b, i) => b.addEventListener('click', () => go(i), on))
-  const setRoll = (v: boolean) => { rolling = v; onRoll(v); if (!v) { target = cur + vel * 0.15; rate = 0 } }
+  const setRoll = (v: boolean) => { rolling = v; onRoll(v); play(); if (!v) { target = cur + vel * 0.15; rate = 0 } }
   $('#pause').addEventListener('click', () => setRoll(!rolling), on)
   onRoll(rolling)
 
@@ -232,6 +232,7 @@ export function startSite({ gsap, Lenis, text, onProject, onRoll }: Hooks) {
   })
   const top = $('#top').style, veil = $('#veil'), contact = $('#contact'), V = { duration: calm ? 0 : 0.45, ease: 'power2.inOut' }
   let covering = false, drawer = false
+  const toStart = () => location.hash === '#start'
   const pageId = () => secs.includes(location.hash.slice(1)) ? location.hash.slice(1) : ''
   function mark(id: string) { all('#top nav a').forEach(a => a.hash === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')) }
 
@@ -244,7 +245,7 @@ export function startSite({ gsap, Lenis, text, onProject, onRoll }: Hooks) {
     gsap.to('#shade', { autoAlpha: open ? 0.55 : 0, duration: calm ? 0 : 0.6, ease: 'power2.out' })
     if (open) contact.querySelector('.x').focus({ preventScroll: true }); else { back?.focus({ preventScroll: true }); hold = 0.6 }
   }
-  const leaveDrawer = () => { location.hash = sec ? sec.id : 'work' }
+  const leaveDrawer = () => { location.hash = sec ? sec.id : intro ? 'start' : 'work' }
   $('#shade').addEventListener('click', leaveDrawer, on)
 
   // put the page named in the address on screen, with no animation of its own
@@ -262,14 +263,14 @@ export function startSite({ gsap, Lenis, text, onProject, onRoll }: Hooks) {
   }
   function route(first = false) {
     if (location.hash === '#contact') { mark('contact'); setDrawer(true); return }
-    if (drawer) { setDrawer(false); if ((sec?.id ?? '') === pageId()) { mark(pageId() || 'work'); return } }
-    if (!first && intro && !pageId()) { leaveIntro(); return }
+    if (drawer) { setDrawer(false); if ((sec?.id ?? '') === pageId() && toStart() === intro) { mark(pageId() || 'work'); return } }
+    if (!first && intro && !pageId() && !toStart()) { leaveIntro(); return }
     if (busy && busy !== sec) { gsap.killTweensOf(L); busy.style.visibility = 'hidden'; busy = sec; stage.inert = !!sec; document.body.classList.remove('deep') }
-    if (covering || (!first && (sec?.id ?? '') === pageId())) return
-    if (first || calm) { if (pageId()) hideIntro(); place(); return }
+    if (covering || (!first && (sec?.id ?? '') === pageId() && toStart() === intro)) return
+    if (first || calm) { if (pageId()) hideIntro(); else if (toStart() || first) showIntro(); else hideIntro(); place(); return }
     covering = true
     gsap.to(veil, { autoAlpha: 1, ...V, overwrite: true, onComplete: () => {
-      covering = false; hideIntro(); place(); hold = 0.6
+      covering = false; if (toStart()) showIntro(); else hideIntro(); place(); hold = 0.6
       sec?.focus({ preventScroll: true })
       const h = sec?.querySelector('h1')
       if (h) gsap.fromTo(h, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, delay: 0.15, ease: 'power3.out' })
@@ -279,10 +280,20 @@ export function startSite({ gsap, Lenis, text, onProject, onRoll }: Hooks) {
 
   // ---------- loading and the start page ----------
   let quiet = 0
-  function hideIntro() { if (!intro) return; intro = false; $('#intro').style.display = 'none'; top.removeProperty('--hi') }
+  const film = $('#film')
+  // the film plays only while the start page is open, and the Pause button stops it too
+  const play = () => { if (intro && !leaving && rolling && !calm) film.play().catch(() => {}); else film.pause() }
+  film.addEventListener('playing', () => film.classList.add('on'), on)
+  function showIntro() {
+    intro = true; leaving = false; gsap.killTweensOf('#intro'); gsap.set('#intro', { autoAlpha: 1, display: 'grid' })
+    document.body.classList.add('start'); play()
+  }
+  function hideIntro() { if (!intro) return; intro = false; leaving = false; $('#intro').style.display = 'none'; document.body.classList.remove('start'); if (!sec) top.removeProperty('--hi'); play() }
   function leaveIntro() {
     if (!intro || leaving) return
-    leaving = true; quiet = performance.now() + 1100
+    // the address says where you are, so the agency name can lead back to the start page
+    if (toStart() || !location.hash) history.replaceState(history.state, '', '#work')
+    leaving = true; document.body.classList.remove('start'); quiet = performance.now() + 1100
     gsap.to('#intro', { autoAlpha: 0, duration: calm ? 0 : 0.8, ease: 'power2.inOut', onUpdate() { if (this.progress() > 0.5) top.removeProperty('--hi') }, onComplete: hideIntro })
   }
   const introEl = $('#intro')
@@ -301,7 +312,6 @@ export function startSite({ gsap, Lenis, text, onProject, onRoll }: Hooks) {
       if (intro && !calm) {
         gsap.fromTo('#intro h1 span', { yPercent: 105 }, { yPercent: 0, duration: 1.2, delay: 0.25, ease: 'expo.out' })
         gsap.fromTo('#intro .lead, #enter', { opacity: 0 }, { opacity: 1, duration: 0.8, delay: 0.7, stagger: 0.1 })
-        gsap.fromTo('#intro img', { scale: 1.16 }, { scale: 1, duration: 9, ease: 'power1.out' })
       }
     }
     const step = () => { n++; gsap.to(P, { v: n / imgs.length, duration: calm ? 0 : 0.7, ease: 'power2.out', overwrite: true, onUpdate: show, onComplete: () => { if (n === imgs.length) open() } }) }

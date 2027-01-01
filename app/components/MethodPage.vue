@@ -12,7 +12,7 @@ const dots = Array.from({ length: 48 }, (_, i) => ({ x: +(Math.sin(i / 48 * Math
         <circle v-for="(d, i) in dots" :key="i" :cx="d.x" :cy="d.y" :r="d.r" fill="currentColor" />
         <path id="ra" fill="none" stroke="var(--red)" stroke-width="14" /><path id="rh" d="M0 34V-206" stroke="currentColor" stroke-width="1.5" /><circle r="5" fill="var(--red)" />
       </svg>
-      <div id="stages"><article v-for="(s, i) in site.t.stages" :key="i"><h3>{{ s[0] }}</h3><p class="lead">{{ s[1] }}</p></article></div>
+      <div id="stages"><article v-for="(s, i) in site.t.stages" :key="i"><h2>{{ s[0] }}</h2><p class="lead">{{ s[1] }}</p></article></div>
     </div>
     <div class="g band"><h2 class="rv">{{ site.ui.principles }}</h2>
       <ul class="acc"><li v-for="(p, i) in site.t.principles" :key="i" class="rv"><button aria-expanded="false"><b>{{ p[0] }}</b><i /></button><div class="d"><div><p>{{ p[1] }}</p></div></div></li></ul>
@@ -29,7 +29,7 @@ const dots = Array.from({ length: 48 }, (_, i) => ({ x: +(Math.sin(i / 48 * Math
 .run svg { grid-column: 1 / 7; position: sticky; top: 11svh; width: 100%; height: 78svh; overflow: visible }
 #stages { grid-column: 8 / -1 }
 article { min-height: 84svh; display: flex; flex-direction: column; justify-content: center; gap: 20px }
-h3 { margin: 0; font-weight: 500; font-size: clamp(44px, 6vw, 112px); line-height: 1; letter-spacing: -.055em; margin-left: -.04em }
+#stages h2 { margin: 0; font-weight: 500; font-size: clamp(44px, 6vw, 112px); line-height: 1; letter-spacing: -.055em; margin-left: -.04em }
 .acc { grid-column: 6 / -1 }
 .next { background: var(--red); color: #fff }
 @media (max-width: 833px) {
