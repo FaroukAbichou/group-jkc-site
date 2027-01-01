@@ -17,6 +17,7 @@ const initials = (n: string) => n.split(' ').map(w => w[0]).join('')
       <div id="svcPic" aria-hidden="true"><img v-for="(s, i) in site.t.services" :key="i" :src="`img/${s[1]}.jpg`" alt="" loading="lazy"></div>
       <ul class="acc"><li v-for="(s, i) in site.t.services" :key="i" class="rv"><button aria-expanded="false"><b>{{ s[0] }}</b><i /></button><div class="d"><div><p>{{ s[2] }}</p></div></div></li></ul>
     </div>
+    <div class="g band"><h2 class="rv">{{ site.ui.about }}</h2><dl class="about"><div v-for="(a, i) in site.t.about" :key="i" class="rv"><dt>{{ a[0] }}</dt><dd>{{ a[1] }}</dd></div></dl></div>
     <div class="g band"><h2 class="rv">{{ site.ui.clients }}</h2><ul class="cl"><li v-for="(c, i) in site.t.clients" :key="i" class="rv">{{ c }}</li></ul></div>
     <div class="g band"><h2 class="rv">{{ site.ui.team }}</h2>
       <ul class="team"><li v-for="(p, i) in site.t.team" :key="i" class="rv"><span :style="{ background: tones[i % 5], color: [1, 2].includes(i % 5) ? '#fff' : '#141414' }" aria-hidden="true">{{ initials(p[0]) }}</span><b>{{ p[0] }}</b><p class="m">{{ p[1] }}</p></li></ul>
@@ -36,6 +37,10 @@ const initials = (n: string) => n.split(' ').map(w => w[0]).join('')
 #svcPic { grid-column: 1 / 5; grid-row: 2; position: sticky; top: 100px; margin-top: 40px; width: 78%; aspect-ratio: 1; border-radius: 50%; overflow: hidden }
 #svcPic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
 #svc .acc { grid-column: 6 / -1; grid-row: 1 / 3 }
+.about { grid-column: 6 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px var(--gut) }
+.about div { border-top: 1px solid var(--line); padding-top: 14px }
+.about dt { font-weight: 500; font-size: 21px; letter-spacing: -.025em; margin-bottom: 10px }
+.about dd { font-weight: 400; max-width: 38ch }
 .cl { grid-column: 6 / -1; font-weight: 500; font-size: clamp(28px, 3.9vw, 72px); letter-spacing: -.045em; line-height: 1.14 }
 .team { grid-column: 1 / -1; margin-top: clamp(24px, 4vw, 64px); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px var(--gut) }
 .team span { display: grid; place-items: center; width: 100%; aspect-ratio: 1; border-radius: 50%; margin-bottom: 18px; font-weight: 500; font-size: clamp(30px, 4.4vw, 80px); letter-spacing: -.05em }
@@ -45,7 +50,8 @@ const initials = (n: string) => n.split(' ').map(w => w[0]).join('')
   .open { align-content: end; padding-top: 104px }
   .open > div { grid-column: 1 / -1; grid-row: 2 }
   .open img { grid-column: 1 / -1; width: min(100%, 44svh); margin-bottom: 3svh }
-  #say2, #svc .acc, .cl { grid-column: 1 / -1; grid-row: auto }
+  .about { grid-template-columns: minmax(0, 1fr); gap: 30px }
+  #say2, #svc .acc, .cl, .about { grid-column: 1 / -1; grid-row: auto }
   #svcPic { display: none }
   .team { grid-template-columns: repeat(2, minmax(0, 1fr)) }
 }

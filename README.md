@@ -18,6 +18,7 @@ Every push to `main` builds the site and puts it online, through `.github/workfl
 | Any text, project, team member or color per project, in English and French | `app/content/site.ts` |
 | Speed of the clock, how tightly it follows, length of a project change | the settings at the top of `app/motion/site.ts` |
 | Colors, type and grid | `app/assets/base.css` |
+| Loading screen and start page | `app/components/StartScreen.vue` |
 | Layout of a page | `app/components/` |
 | Pictures | `public/img/` |
 

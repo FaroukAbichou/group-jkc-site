@@ -7,6 +7,7 @@ export interface SiteText {
   ui: Record<string, string>
   projects: Project[]
   services: [title: string, picture: string, text: string][]
+  about: [title: string, text: string][]
   clients: string[]
   team: [name: string, role: string][]
   stages: [title: string, text: string][]
@@ -36,6 +37,7 @@ export const site: Record<Locale, SiteText> = {
       view: 'View project', next: 'Next project', client: 'Client', type: 'Type', place: 'Place and date', did: 'What we did', open: 'Open',
       agencyIntro: 'A borderless creative agency, directed from Montreal, with teams in Canada, Asia and the United States.',
       statement: 'For more than 20 years we have helped organizations of every size grow, with brands that take a stand, events people want to attend and websites that tell their story.',
+      tag: 'A borderless creative agency for your business, your brand or your event.', enter: 'Scroll to see the work', about: 'How we work',
       services: 'What we do', clients: 'Who we work with', team: 'Who we are',
       methodIntro: 'Four stages, one turn of the clock, and a handpicked team beside you all the way round.',
       principles: 'What we hold to',
@@ -68,6 +70,12 @@ export const site: Record<Locale, SiteText> = {
       ['UI and UX design', 'focus', 'Sites and apps that are simple to use, planned around the people who need them.'],
       ['Web development', 'studio', 'Front end and back end built together, including online shops and sites your team can update.'],
     ],
+    about: [
+      ['Global but local', 'A core team in Montreal leads every project and brings in specialists from Canada, Asia and the United States.'],
+      ['One team, start to finish', 'We choose the right people for you, and they work beside your own team from planning to launch, in print and online.'],
+      ['Does design matter?', 'We think it matters more than ever. It shapes the things you use every day, and it can do real good.'],
+      ['Giving back', 'Each year we give creative services to non-profits such as The World Partnership Golf, which raises funds to fight poverty in Africa and Asia.'],
+    ],
     clients,
     team: [['Karim Jeraj', 'Founder'], ['Melanie Bergeron', 'Media strategy'], ['Heather Hodgman', 'Content strategy'], ['Simon Jutras', 'Project management'], ['Tovo Razakaria', 'System administration']],
     stages: [
@@ -92,6 +100,7 @@ export const site: Record<Locale, SiteText> = {
       view: 'Voir le projet', next: 'Projet suivant', client: 'Client', type: 'Type', place: 'Lieu et date', did: 'Notre travail', open: 'Ouvrir',
       agencyIntro: 'Une agence créative sans frontières, dirigée depuis Montréal, avec des équipes au Canada, en Asie et aux États-Unis.',
       statement: 'Depuis plus de 20 ans, nous aidons des organisations de toutes tailles à grandir, avec des marques qui s’affirment, des événements où l’on veut être et des sites qui racontent leur histoire.',
+      tag: 'Une agence créative sans frontières pour votre entreprise, votre marque ou votre événement.', enter: 'Défilez pour voir les projets', about: 'Notre façon de travailler',
       services: 'Ce que nous faisons', clients: 'Avec qui nous travaillons', team: 'Qui nous sommes',
       methodIntro: 'Quatre étapes, un tour d’horloge, et une équipe choisie pour vous à vos côtés du début à la fin.',
       principles: 'Ce qui nous guide',
@@ -123,6 +132,12 @@ export const site: Record<Locale, SiteText> = {
       ['Événementiel', 'jubilee', 'Identité, promotion et supports, de la première annonce au dernier invité.'],
       ['Design UI et UX', 'focus', 'Des sites et des applications simples, pensés pour les personnes qui s’en servent.'],
       ['Développement web', 'studio', 'L’interface et le serveur conçus ensemble, y compris des boutiques et des sites que votre équipe peut modifier.'],
+    ],
+    about: [
+      ['Mondial et local', 'Une équipe centrale à Montréal dirige chaque projet et fait appel à des spécialistes au Canada, en Asie et aux États-Unis.'],
+      ['Une équipe, du début à la fin', 'Nous choisissons les bonnes personnes pour vous. Elles travaillent avec votre équipe, de la planification au lancement, sur papier comme en ligne.'],
+      ['Le design, est-ce important ?', 'Plus que jamais, selon nous. Il façonne les objets de tous les jours, et il peut faire beaucoup de bien.'],
+      ['Redonner', 'Chaque année, nous offrons des services créatifs à des organismes comme The World Partnership Golf, qui recueille des fonds contre la pauvreté en Afrique et en Asie.'],
     ],
     clients: clients.map(c => c.startsWith('St.') ? 'Observatoire global du Saint-Laurent' : c),
     team: [['Karim Jeraj', 'Fondateur'], ['Melanie Bergeron', 'Stratégie média'], ['Heather Hodgman', 'Stratégie de contenu'], ['Simon Jutras', 'Gestion de projet'], ['Tovo Razakaria', 'Administration des systèmes']],

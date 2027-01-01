@@ -5,6 +5,7 @@ import Lenis from 'lenis'
 import { useSite } from './stores/site'
 import { startSite } from './motion/site'
 import SiteHeader from './components/SiteHeader.vue'
+import StartScreen from './components/StartScreen.vue'
 import ClockBrowser from './components/ClockBrowser.vue'
 import AgencyPage from './components/AgencyPage.vue'
 import MethodPage from './components/MethodPage.vue'
@@ -38,6 +39,7 @@ onBeforeUnmount(() => motion?.stop())
   <div>
     <SiteHeader />
     <ClockBrowser />
+    <StartScreen />
     <AgencyPage />
     <MethodPage />
     <ContactPage />

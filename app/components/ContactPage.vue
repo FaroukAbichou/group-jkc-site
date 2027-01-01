@@ -5,7 +5,7 @@ const dots = Array.from({ length: 60 }, (_, i) => ({ x: +(Math.sin(i / 60 * Math
 </script>
 
 <template>
-  <section id="contact" class="over sec" :aria-label="site.ui.contact" tabindex="-1"><div><div class="g open">
+  <div><div id="shade" aria-hidden="true" /><section id="contact" class="over sec" role="dialog" :aria-label="site.ui.contact"><div><button class="x">{{ site.ui.close }}</button><div class="g open">
     <div class="info">
       <h1>{{ site.ui.contact }}</h1>
       <ul>
@@ -24,31 +24,25 @@ const dots = Array.from({ length: 60 }, (_, i) => ({ x: +(Math.sin(i / 60 * Math
       </svg>
       <figcaption class="m">{{ site.ui.now }}</figcaption>
     </figure>
-  </div></div></section>
+  </div></div></section></div>
 </template>
 
 <style scoped>
-#contact { --b: var(--red); --i: #fff; --line: #ffffff66 }
-.open { min-height: 100svh; align-items: end; padding-top: 84px; padding-bottom: 4.5svh }
-.info { grid-column: 1 / 7 }
-h1 { font-size: clamp(64px, 10.5vw, 200px) !important }
-ul { margin-top: 5svh; border-bottom: 1px solid var(--line) }
+#shade { position: fixed; inset: 0; z-index: 13; background: #000; opacity: 0; visibility: hidden }
+#contact { --b: var(--red); --i: #fff; --line: #ffffff66; z-index: 14; left: auto; width: min(760px, 62vw); transform: translateX(101%) }
+.open { min-height: 100svh; align-content: space-between; row-gap: 24px; padding-top: 76px; padding-bottom: 4svh }
+.info, figure { grid-column: 1 / -1 }
+h1 { font-size: clamp(58px, 8vw, 150px) !important }
+ul { margin-top: 3.5svh; border-bottom: 1px solid var(--line) }
 li { border-top: 1px solid var(--line) }
-li > * { width: 100%; min-height: 62px; display: grid; grid-template-columns: 11em minmax(0, 1fr) auto; gap: 12px; align-items: center; text-align: left; transition: padding .6s var(--ease), background .4s, color .4s }
-b { font-weight: 500; font-size: 19px; letter-spacing: -.02em; overflow-wrap: anywhere }
+li > * { width: 100%; min-height: 60px; display: grid; grid-template-columns: 9em minmax(0, 1fr) auto; gap: 12px; align-items: center; text-align: left; transition: background .3s, color .3s }
+b { font-weight: 500; font-size: 18px; letter-spacing: -.02em; overflow-wrap: anywhere }
 em { font-style: normal }
-li a:hover, li button:hover { padding-inline: 16px }
-li .ok { background: #fff; color: var(--black); padding-inline: 16px }
-.cities { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 20px }
-figure { margin: 0; grid-column: 8 / -1; align-self: center; text-align: center }
-svg { display: block; width: 100%; max-height: 74svh }
-figcaption { margin-top: 22px }
-@media (max-width: 833px) {
-  .open { align-content: end; padding-top: 104px; row-gap: 20px }
-  .info, figure { grid-column: 1 / -1 }
-  figure { order: -1 }
-  svg { max-height: 30svh }
-  li > * { grid-template-columns: 7.5em minmax(0, 1fr) auto }
-  li .m { font-size: 12px } b { font-size: 17px }
-}
+li a:hover b, li button:hover b { text-decoration: underline; text-underline-offset: 5px }
+li .ok { background: #fff; color: var(--black); padding-inline: 14px }
+.cities { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 18px }
+figure { margin: 0; order: -1; display: flex; align-items: center; gap: 20px }
+svg { display: block; width: auto; height: 27svh; aspect-ratio: 1 }
+#contact .x { background: #fff }
+@media (max-width: 833px) { #contact { width: 100vw } li > * { grid-template-columns: 7.5em minmax(0, 1fr) auto } li .m { font-size: 12px } b { font-size: 17px } }
 </style>

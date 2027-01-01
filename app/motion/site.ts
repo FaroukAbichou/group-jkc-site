@@ -27,9 +27,9 @@ export function startSite({ gsap, Lenis, text, onProject, onRoll }: Hooks) {
   const FOLLOW = 5.2           // how tightly the hand follows you
   const SWAP = calm ? 0 : 0.95 // seconds a project change takes
 
-  let cur = calm ? 0.03 : -0.9, vel = 0, target = 0.03, trail = cur, z = 1, rate = 0, hold = 0, shown = -1
+  let cur = 0.03, vel = 0, target = 0.03, trail = cur, z = 1, rate = 0, hold = 0, shown = -1
   let rolling = !calm, drag: any = null, busy: any = null, back: any, sec: any = null, lenis: any = null, runP = 0
-  let px = 0, py = 0, mx = 0, my = 0
+  let px = 0, py = 0, mx = 0, my = 0, intro = true, leaving = false
 
   // ---------- the clock ----------
   const cols: any = {}
@@ -79,7 +79,7 @@ export function startSite({ gsap, Lenis, text, onProject, onRoll }: Hooks) {
   function tick(t: number, ms: number) {
     const dt = Math.min(ms, 50) / 1000
     cursor(dt); pages(t, dt)
-    if (busy) return
+    if (busy || drawer || (intro && !leaving)) return
     // the roll eases in and out instead of starting and stopping
     hold = Math.max(0, hold - dt)
     rate += ((rolling && !drag && !hold ? ROLL : 0) - rate) * (1 - Math.exp(-dt * 2))
@@ -102,7 +102,7 @@ export function startSite({ gsap, Lenis, text, onProject, onRoll }: Hooks) {
 
   stage.addEventListener('wheel', (e: WheelEvent) => {
     e.preventDefault()
-    if (busy) return
+    if (busy || performance.now() < quiet) return
     const d = (Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX) * (e.deltaMode ? 30 : 1)
     target += clamp(-0.4, 0.4, d * 0.0017); hold = 0.25
   }, { passive: false, ...on })
@@ -171,6 +171,7 @@ export function startSite({ gsap, Lenis, text, onProject, onRoll }: Hooks) {
     el.querySelector('.x').focus({ preventScroll: true })
   }
   function closeLayer() {
+    if (drawer) { leaveDrawer(); return }
     const el = busy
     if (!el) return
     const f = el.id === 'page' ? grow : iris
@@ -194,9 +195,10 @@ export function startSite({ gsap, Lenis, text, onProject, onRoll }: Hooks) {
     } })
   }, on)
   addEventListener('keydown', (e: KeyboardEvent) => {
-    if (e.key === 'Escape') { if (sec) location.hash = 'work'; else closeLayer(); return }
+    if (e.key === 'Escape') { if (sec && !drawer) location.hash = 'work'; else closeLayer(); return }
+    if (intro && ['ArrowDown', 'ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key) && !drawer && !sec) { if (!(e.target as HTMLElement).closest?.('a,button')) { e.preventDefault(); leaveIntro() } return }
     const s = ({ ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 } as any)[e.key]
-    if (s && !busy) { e.preventDefault(); step(s) }
+    if (s && !busy && !drawer) { e.preventDefault(); step(s) }
   }, on)
 
   // ---------- accordions, service pictures, copy buttons ----------
@@ -219,50 +221,90 @@ export function startSite({ gsap, Lenis, text, onProject, onRoll }: Hooks) {
     clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove('ok'); m.textContent = text().ui.copy }, 1700)
   }, on))
 
-  // ---------- moving between pages: a clock hand sweeps the next page in ----------
-  const secs = ['agency', 'method', 'contact']
-  const seen = [...secs, 'page'].map(id => {
+  // ---------- moving between pages: fade out, change, fade in ----------
+  const secs = ['agency', 'method']
+  const seen = [...secs, 'contact', 'page'].map(id => {
     const el = $('#' + id)
     const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); o.unobserve(e.target) } }), { root: el, rootMargin: '0px 0px -8% 0px' })
     all('.rv', el).forEach((n: any) => o.observe(n))
     return o
   })
-  function sweep(el: any, e: number, out: boolean) {
-    if (e <= 0 || e >= 1) { el.style.clipPath = (e >= 1) !== out ? 'none' : 'circle(0)'; return }
-    const W = innerWidth, H = innerHeight, far = Math.hypot(W, H), a0 = out ? e * TAU : 0, a1 = out ? TAU : e * TAU
-    const n = Math.max(2, Math.ceil((a1 - a0) / 0.2)), pt = [`${W / 2}px ${H / 2}px`]
-    for (let k = 0; k <= n; k++) { const a = a0 + (a1 - a0) * k / n; pt.push(`${W / 2 + Math.sin(a) * far}px ${H / 2 - Math.cos(a) * far}px`) }
-    el.style.clipPath = `polygon(${pt.join(',')})`
+  const top = $('#top').style, veil = $('#veil'), contact = $('#contact'), V = { duration: calm ? 0 : 0.45, ease: 'power2.inOut' }
+  let covering = false, drawer = false
+  const pageId = () => secs.includes(location.hash.slice(1)) ? location.hash.slice(1) : ''
+  function mark(id: string) { all('#top nav a').forEach(a => a.hash === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')) }
+
+  function setDrawer(open: boolean) {
+    if (open === drawer) return
+    drawer = open
+    if (open) { back = document.activeElement; contact.scrollTop = 0 }
+    for (const el of [stage, sec, $('#top'), $('#intro')]) if (el) el.inert = open || (el === stage && !!sec)
+    gsap.to(contact, { xPercent: open ? 0 : 101, x: 0, autoAlpha: 1, duration: calm ? 0 : 0.8, ease: 'power3.inOut', onComplete: () => { if (!open) contact.style.visibility = 'hidden' } })
+    gsap.to('#shade', { autoAlpha: open ? 0.55 : 0, duration: calm ? 0 : 0.6, ease: 'power2.out' })
+    if (open) contact.querySelector('.x').focus({ preventScroll: true }); else { back?.focus({ preventScroll: true }); hold = 0.6 }
   }
-  const S = { e: 1 }; let done: any = null
-  function route(first = false) {
-    const id = location.hash.slice(1), next = secs.includes(id) ? $('#' + id) : null
-    if (busy && !busy.classList.contains('sec')) { gsap.killTweensOf(L); busy.style.visibility = 'hidden'; busy = null; stage.inert = false; document.body.classList.remove('deep') }
-    all('#top nav a').forEach(a => a.hash === '#' + (next ? id : 'work') ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'))
-    if (next === sec) return
-    if (done) { gsap.killTweensOf(S); done() }
-    const old = sec, top = $('#top').style
-    sec = next
-    const head = () => {
-      const c = sec && getComputedStyle(sec)
-      for (const [a, b] of [['--hb', '--b'], ['--hi', '--i']] as const) c ? top.setProperty(a, c.getPropertyValue(b)) : top.removeProperty(a)
-      document.body.classList.toggle('away', !!sec)
-    }
-    if (next) { next.style.zIndex = 8; next.style.visibility = 'visible'; next.scrollTop = 0; if (old) old.style.zIndex = 7; busy = next; stage.inert = true }
+  const leaveDrawer = () => { location.hash = sec ? sec.id : 'work' }
+  $('#shade').addEventListener('click', leaveDrawer, on)
+
+  // put the page named in the address on screen, with no animation of its own
+  function place() {
+    const id = pageId(), next = id ? $('#' + id) : null
+    if (sec && sec !== next) sec.style.visibility = 'hidden'
+    sec = next; busy = next; stage.inert = !!next
+    if (next) { next.style.visibility = 'visible'; next.scrollTop = 0 }
     smooth(next)
-    const el = next || old, out = !next
-    sweep(el, 0, out)
-    const h = next?.querySelector('h1')
-    if (h && !calm) gsap.fromTo(h, { yPercent: 35 }, { yPercent: 0, duration: 1.5, ease: 'expo.out', delay: 0.35 })
-    let headed = false
-    done = () => {
-      done = null; sweep(el, 1, out); if (!headed) head()
-      if (old && old !== next) { old.style.visibility = 'hidden'; old.style.clipPath = 'none' }
-      if (!next) { busy = null; stage.inert = false; hold = 0.6 }
+    const c = next && getComputedStyle(next)
+    for (const [a, b] of [['--hb', '--b'], ['--hi', '--i']] as const) c ? top.setProperty(a, c.getPropertyValue(b)) : top.removeProperty(a)
+    document.body.classList.toggle('away', !!next)
+    mark(id || 'work')
+  }
+  function route(first = false) {
+    if (location.hash === '#contact') { mark('contact'); setDrawer(true); return }
+    if (drawer) { setDrawer(false); if ((sec?.id ?? '') === pageId()) { mark(pageId() || 'work'); return } }
+    if (!first && intro && !pageId()) { leaveIntro(); return }
+    if (busy && busy !== sec) { gsap.killTweensOf(L); busy.style.visibility = 'hidden'; busy = sec; stage.inert = !!sec; document.body.classList.remove('deep') }
+    if (covering || (!first && (sec?.id ?? '') === pageId())) return
+    if (first || calm) { if (pageId()) hideIntro(); place(); return }
+    covering = true
+    gsap.to(veil, { autoAlpha: 1, ...V, overwrite: true, onComplete: () => {
+      covering = false; hideIntro(); place(); hold = 0.6
+      sec?.focus({ preventScroll: true })
+      const h = sec?.querySelector('h1')
+      if (h) gsap.fromTo(h, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, delay: 0.15, ease: 'power3.out' })
+      gsap.to(veil, { autoAlpha: 0, ...V, delay: 0.05 })
+    } })
+  }
+
+  // ---------- loading and the start page ----------
+  let quiet = 0
+  function hideIntro() { if (!intro) return; intro = false; $('#intro').style.display = 'none'; top.removeProperty('--hi') }
+  function leaveIntro() {
+    if (!intro || leaving) return
+    leaving = true; quiet = performance.now() + 1100
+    gsap.to('#intro', { autoAlpha: 0, duration: calm ? 0 : 0.8, ease: 'power2.inOut', onUpdate() { if (this.progress() > 0.5) top.removeProperty('--hi') }, onComplete: hideIntro })
+  }
+  const introEl = $('#intro')
+  introEl.addEventListener('wheel', (e: WheelEvent) => { e.preventDefault(); if (e.deltaY > 4) leaveIntro() }, { passive: false, ...on })
+  let y0 = 0
+  introEl.addEventListener('pointerdown', (e: PointerEvent) => { y0 = e.clientY }, on)
+  introEl.addEventListener('pointerup', (e: PointerEvent) => { if (y0 - e.clientY > 30) leaveIntro() }, on)
+  $('#enter').addEventListener('click', leaveIntro, on)
+
+  function load() {
+    const imgs = [...arts, $('#intro img')], P = { v: 0 }
+    let n = 0
+    const show = () => { $('#count').textContent = String(Math.round(P.v * 100)); $('#bar').style.transform = `scaleX(${P.v})` }
+    const open = () => {
+      gsap.to('#load', { autoAlpha: 0, duration: calm ? 0 : 0.6, ease: 'power2.inOut' })
+      if (intro && !calm) {
+        gsap.fromTo('#intro h1 span', { yPercent: 105 }, { yPercent: 0, duration: 1.2, delay: 0.25, ease: 'expo.out' })
+        gsap.fromTo('#intro .lead, #enter', { opacity: 0 }, { opacity: 1, duration: 0.8, delay: 0.7, stagger: 0.1 })
+        gsap.fromTo('#intro img', { scale: 1.16 }, { scale: 1, duration: 9, ease: 'power1.out' })
+      }
     }
-    gsap.fromTo(S, { e: 0 }, { e: 1, duration: calm || first ? 0 : 1.25, ease: 'power3.inOut',
-      onUpdate: () => { if (!done) return; sweep(el, S.e, out); if (!headed && S.e > 0.5) { headed = true; head() } }, onComplete: () => done?.() })
-    if (next && !first) next.focus({ preventScroll: true })
+    const step = () => { n++; gsap.to(P, { v: n / imgs.length, duration: calm ? 0 : 0.7, ease: 'power2.out', overwrite: true, onUpdate: show, onComplete: () => { if (n === imgs.length) open() } }) }
+    // a picture that fails still counts, so the site always opens
+    imgs.forEach((im: HTMLImageElement) => im.decode().then(step, step))
   }
   addEventListener('hashchange', () => route(), on)
 
@@ -273,6 +315,7 @@ export function startSite({ gsap, Lenis, text, onProject, onRoll }: Hooks) {
       const r = $('#second').getBoundingClientRect()
       if (r.top < H && r.bottom > 0) $('#second img').style.transform = `translateY(${((r.top + r.height / 2) / H - 0.5) * -9}%)`
     }
+    if (drawer) clockFace()
     if (!sec) return
     if (sec.id === 'agency') {
       if (!calm) { drift(dt); const y = Math.min(sec.scrollTop, H); $('#agency .open img').style.transform = `translate(${px}px,${y * 0.22}px) rotate(${y * 0.02}deg)` }
@@ -286,15 +329,16 @@ export function startSite({ gsap, Lenis, text, onProject, onRoll }: Hooks) {
       const a = Math.min(runP * TAU, TAU * 0.9999)
       $('#ra').setAttribute('d', a < 0.01 ? '' : `M${at(0, 214)}A214 214 0 ${a > Math.PI ? 1 : 0} 1 ${at(a, 214)}`)
     }
-    if (sec.id === 'contact') {
+  }
+  function clockFace() {
       const d = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Toronto' }))
       const s = d.getSeconds() + (calm ? 0 : Date.now() % 1000 / 1000), m = d.getMinutes() + s / 60, h = d.getHours() % 12 + m / 60
       $('#nh').setAttribute('transform', `rotate(${h * 30})`); $('#nm').setAttribute('transform', `rotate(${m * 6})`); $('#ns').setAttribute('transform', `rotate(${s * 6})`)
-    }
   }
 
   gsap.ticker.lagSmoothing(0)
-  draw(); gsap.ticker.add(tick); route(true)
+  top.setProperty('--hi', '#fff')
+  draw(); gsap.ticker.add(tick); route(true); load()
 
   return {
     /** call after the language changes */

@@ -27,6 +27,7 @@ nav a:hover::after, nav a[aria-current]::after { transform: scaleX(1); transform
 .tools { display: flex; gap: 26px; justify-content: flex-end }
 .home { transition: opacity .3s }
 :global(body.away #top .home) { opacity: 0; visibility: hidden }
+:global(body:has(#intro:not([style*="none"])) #top .home) { opacity: 0; visibility: hidden }
 :global(body.deep #top) { visibility: hidden }
 @media (max-width: 833px), (max-aspect-ratio: 1/1) {
   #top { grid-template-columns: 1fr auto; padding-block: 4px }

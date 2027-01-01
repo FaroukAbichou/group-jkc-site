@@ -12,6 +12,7 @@ export default defineNuxtConfig({
         // draft: keep search engines away until the site is approved, then remove this line
         { name: 'robots', content: 'noindex' },
       ],
+      noscript: [{ innerHTML: '<style>#load{display:none}</style>' }],
       link: [
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono&display=swap' },
