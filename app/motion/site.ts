@@ -52,6 +52,7 @@ export function startSite({ gsap, Lenis, text, onProject, onRoll }: Hooks) {
   // runs once, the moment the hand crosses a project's number
   function show(i: number, dir: number) {
     const p = text().projects[i]!, first = shown < 0, a = arts[i], old = arts[shown], T = first ? 0 : SWAP
+    shown = i
     gsap.killTweensOf(a)
     gsap.set(a, { zIndex: ++z, visibility: 'visible' })
     gsap.fromTo(a, { opacity: 0, scale: 1.14, rotation: dir * 7 }, { opacity: 1, scale: 1, rotation: 0, duration: T, ease: 'power3.out',
@@ -60,7 +61,7 @@ export function startSite({ gsap, Lenis, text, onProject, onRoll }: Hooks) {
     const to = { bg: p.bg, ink: p.ink, hot: p.hot }
     if (first) { Object.assign(cols, to); paint() }
     else gsap.to(cols, { ...to, duration: T * 0.8, ease: 'power2.out', overwrite: true, onUpdate: paint })
-    if (first) { shown = i; $('#kind').replaceChildren(); lines(0) } else { shown = i; lines(dir) }
+    lines(first ? 0 : dir)
   }
 
   const at = (a: number, r: number) => `${Math.sin(a) * r} ${-Math.cos(a) * r}`
@@ -255,6 +256,7 @@ export function startSite({ gsap, Lenis, text, onProject, onRoll }: Hooks) {
     smooth(next)
     const c = next && getComputedStyle(next)
     for (const [a, b] of [['--hb', '--b'], ['--hi', '--i']] as const) c ? top.setProperty(a, c.getPropertyValue(b)) : top.removeProperty(a)
+    if (intro && !next) top.setProperty('--hi', '#fff')
     document.body.classList.toggle('away', !!next)
     mark(id || 'work')
   }
