@@ -31,7 +31,9 @@ const spot = (i: number) => ({ left: r3(50 + Math.sin((i / N) * TAU) * 44) + '%'
         </g>
       </svg>
       <div id="nums">
-        <button v-for="(p, i) in site.content.projects" :key="p.address" :style="spot(i)" :aria-label="p.name">{{ i + 1 }}</button>
+        <button v-for="(p, i) in site.content.projects" :key="p.address" :style="spot(i)" :aria-label="`${i + 1} ${p.name}`">
+          {{ i + 1 }}
+        </button>
       </div>
     </div>
     <div class="info">

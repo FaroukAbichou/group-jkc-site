@@ -14,7 +14,7 @@ const links = ['work', 'agency', 'method', 'contact'] as const
       <button id="listBtn" class="home" aria-expanded="false" aria-controls="list">{{ site.ui.list }}</button>
       <button
         :lang="site.locale === 'en' ? 'fr' : 'en'"
-        :aria-label="site.locale === 'en' ? 'Français' : 'English'"
+        :aria-label="site.locale === 'en' ? 'FR, Français' : 'EN, English'"
         @click="site.toggleLocale()"
       >
         {{ site.locale === 'en' ? 'FR' : 'EN' }}

@@ -24,7 +24,10 @@ export default defineNuxtConfig({
         // search engines stay away until the site is approved in the settings
         ...(settings.approved ? [] : [{ name: 'robots', content: 'noindex' }]),
       ],
-      link: [{ rel: 'icon', type: 'image/svg+xml', href: 'icon.svg' }],
+      link: [
+        { rel: 'icon', type: 'image/svg+xml', href: 'icon.svg' },
+        { rel: 'apple-touch-icon', href: 'icon-180.png' },
+      ],
       // without JavaScript the loading screen would never leave
       noscript: [{ innerHTML: '<style>#load{display:none}</style>' }],
     },
