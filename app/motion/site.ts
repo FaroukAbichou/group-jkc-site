@@ -162,17 +162,22 @@ export function startSite({ gsap, Lenis, text, onProject, onRoll }: Hooks) {
   const iris = (el: any, e: number) => { el.style.clipPath = e >= 1 ? 'none' : `circle(${e * Math.hypot(innerWidth, innerHeight)}px at 100% 0)` }
   const L = { e: 0 }
   const smooth = (el: any) => { lenis?.destroy(); lenis = el && Lenis && !calm ? new Lenis({ wrapper: el, content: el.firstElementChild, lerp: 0.09, autoRaf: false }) : null }
-  function openLayer(el: any) {
+  function openLayer(el: any, now = false) {
     busy = el; document.body.classList.add('deep'); back = document.activeElement; stage.inert = true
     el.scrollTop = 0; el.style.visibility = 'visible'; smooth(el)
     const f = el.id === 'page' ? grow : iris
     gsap.killTweensOf(L); L.e = 0; f(el, 0)
-    gsap.to(L, { e: 1, duration: calm ? 0 : 1.15, ease: 'expo.inOut', onUpdate: () => f(el, L.e), onComplete: () => f(el, 1) })
+    gsap.to(L, { e: 1, duration: calm || now ? 0 : 1.15, ease: 'expo.inOut', onUpdate: () => f(el, L.e), onComplete: () => f(el, 1) })
     gsap.fromTo(el.querySelector('.x'), { opacity: 0 }, { opacity: 1, delay: calm ? 0 : 0.8, duration: calm ? 0 : 0.4 })
     el.querySelector('.x').focus({ preventScroll: true })
   }
+  // the project page has its own address, so closing it goes through the address too
   function closeLayer() {
-    if (drawer) { leaveDrawer(); return }
+    if (drawer) leaveDrawer()
+    else if (busy?.id === 'page') location.hash = 'work'
+    else shut()
+  }
+  function shut() {
     const el = busy
     if (!el) return
     const f = el.id === 'page' ? grow : iris
@@ -181,20 +186,21 @@ export function startSite({ gsap, Lenis, text, onProject, onRoll }: Hooks) {
     busy = null; stage.inert = false; document.body.classList.remove('deep'); hold = 1.1
     $('#listBtn').setAttribute('aria-expanded', 'false'); back?.focus({ preventScroll: true })
   }
-  const openProject = () => { target = cur; vel = rate = 0; onProject(shown); openLayer($('#page')) }
+  const openProject = () => { location.hash = text().projects[shown]!.id }
+  const jump = (i: number) => { let d = mod(i - Math.floor(cur)); if (d > N / 2) d -= N; trail = Math.floor(cur) + d; cur = target = trail + 0.03; vel = rate = 0; draw() }
+  function swapProject(i: number) {
+    const pg = $('#page')
+    gsap.to(pg, { opacity: 0, duration: calm ? 0 : 0.35, overwrite: true, onComplete: () => {
+      jump(i); onProject(i); pg.scrollTop = 0; lenis?.scrollTo(0, { immediate: true })
+      gsap.to(pg, { opacity: 1, duration: calm ? 0 : 0.5 })
+      pg.querySelector('.x').focus({ preventScroll: true })
+    } })
+  }
   for (const s of ['#open', '#media']) $(s).addEventListener('click', openProject, on)
   $('#listBtn').addEventListener('click', () => { $('#listBtn').setAttribute('aria-expanded', 'true'); openLayer($('#list')) }, on)
   all('.x').forEach(b => b.addEventListener('click', closeLayer, on))
   all('#list li button').forEach((b, i) => b.addEventListener('click', () => { closeLayer(); go(i) }, on))
-  $('#next').addEventListener('click', () => {
-    const pg = $('#page')
-    trail = Math.floor(cur) + 1; target = cur = trail + 0.03; vel = 0
-    gsap.to(pg, { opacity: 0, duration: calm ? 0 : 0.35, onComplete: () => {
-      draw(); onProject(shown); pg.scrollTop = 0; lenis?.scrollTo(0, { immediate: true })
-      gsap.to(pg, { opacity: 1, duration: calm ? 0 : 0.5 })
-      pg.querySelector('.x').focus({ preventScroll: true })
-    } })
-  }, on)
+  $('#next').addEventListener('click', () => { location.hash = text().projects[mod(shown + 1)]!.id }, on)
   addEventListener('keydown', (e: KeyboardEvent) => {
     if (e.key === 'Escape') { if (sec && !drawer) location.hash = 'work'; else closeLayer(); return }
     if (intro && ['ArrowDown', 'ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key) && !drawer && !sec) { if (!(e.target as HTMLElement).closest?.('a,button')) { e.preventDefault(); leaveIntro() } return }
@@ -234,6 +240,12 @@ export function startSite({ gsap, Lenis, text, onProject, onRoll }: Hooks) {
   let covering = false, drawer = false
   const toStart = () => location.hash === '#start'
   const pageId = () => secs.includes(location.hash.slice(1)) ? location.hash.slice(1) : ''
+  const projectAt = () => text().projects.findIndex(p => '#' + p.id === location.hash)
+  // the browser tab and history name the page you are on
+  function title() {
+    const i = projectAt(), id = location.hash.slice(1), name = i >= 0 ? text().projects[i]!.name : id && id !== 'start' && id !== 'work' ? text().ui[id] : ''
+    document.title = (name ? name + ', ' : '') + 'Group JKC, concept redesign'
+  }
   function mark(id: string) { all('#top nav a').forEach(a => a.hash === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')) }
 
   function setDrawer(open: boolean) {
@@ -262,8 +274,22 @@ export function startSite({ gsap, Lenis, text, onProject, onRoll }: Hooks) {
     mark(id || 'work')
   }
   function route(first = false) {
+    title()
+    const pi = projectAt()
     if (location.hash === '#contact') { mark('contact'); setDrawer(true); return }
-    if (drawer) { setDrawer(false); if ((sec?.id ?? '') === pageId() && toStart() === intro) { mark(pageId() || 'work'); return } }
+    if (drawer) { setDrawer(false); if ((sec?.id ?? '') === pageId() && toStart() === intro && pi < 0) { mark(pageId() || 'work'); return } }
+    if (pi >= 0) {
+      if (covering) return
+      if (busy?.id === 'page') { if (pi !== shown) swapProject(pi); return }
+      if (busy?.id === 'list') { gsap.killTweensOf(L); busy.style.visibility = 'hidden'; busy = null }
+      const arrive = () => { hideIntro(); place(); jump(pi); onProject(pi); openLayer($('#page'), true) }
+      if (first || calm) { arrive(); return }
+      if (!sec && !intro) { if (pi !== shown) jump(pi); target = cur; vel = rate = 0; onProject(pi); openLayer($('#page')); return }
+      covering = true
+      gsap.to(veil, { autoAlpha: 1, ...V, overwrite: true, onComplete: () => { covering = false; if (projectAt() === pi) arrive(); else route(); gsap.to(veil, { autoAlpha: 0, ...V, delay: 0.05 }) } })
+      return
+    }
+    if (busy?.id === 'page' && !pageId() && !toStart()) { shut(); return }
     if (!first && intro && !pageId() && !toStart()) { leaveIntro(); return }
     if (busy && busy !== sec) { gsap.killTweensOf(L); busy.style.visibility = 'hidden'; busy = sec; stage.inert = !!sec; document.body.classList.remove('deep') }
     if (covering || (!first && (sec?.id ?? '') === pageId() && toStart() === intro)) return
@@ -354,7 +380,7 @@ export function startSite({ gsap, Lenis, text, onProject, onRoll }: Hooks) {
 
   return {
     /** call after the language changes */
-    refresh() { lines(0) },
+    refresh() { lines(0); title() },
     stop() { off.abort(); gsap.ticker.remove(tick); lenis?.destroy(); seen.forEach(o => o.disconnect()); },
   }
 }

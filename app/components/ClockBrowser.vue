@@ -31,9 +31,9 @@ const spot = (i: number) => ({ left: r3(50 + Math.sin(i / N * TAU) * 44) + '%', 
 #stage { position: fixed; inset: 0; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab }
 #stage.drag { cursor: grabbing }
 .hint { position: absolute; left: var(--pad); top: 84px; max-width: 30ch }
-#dial { --d: min(86svh, 58vw); position: absolute; width: var(--d); height: var(--d); right: 3vw; top: 50%; margin-top: calc(var(--d) / -2) }
+#dial { --d: min(90svh, 58vw); position: absolute; width: var(--d); height: var(--d); right: 3vw; top: 50%; margin-top: calc(var(--d) / -2) }
 svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none }
-#media { position: absolute; inset: 17%; width: 66%; height: 66%; border-radius: 50%; overflow: hidden; clip-path: circle(50%); display: block }
+#media { position: absolute; inset: 15%; width: 70%; height: 70%; border-radius: 50%; overflow: hidden; clip-path: circle(50%); display: block }
 #par { position: absolute; inset: 0; display: block; will-change: transform }
 img { position: absolute; inset: -4%; width: 108%; height: 108%; object-fit: cover; will-change: transform, opacity }
 #nums button { position: absolute; width: 48px; height: 48px; margin: -24px; border-radius: 50%; font: 400 clamp(14px, 1.15vw, 18px) var(--mono) }
