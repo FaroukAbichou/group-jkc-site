@@ -1,13 +1,19 @@
-import { defineStore } from 'pinia'
-import { computed, ref } from 'vue'
-import { site, type Locale } from '../content/site'
+import { loadContent } from '~/content'
+import { labels } from '~/content/labels'
+import type { Locale } from '~/content/localize'
 
 export const useSite = defineStore('site', () => {
   const locale = ref<Locale>('en')
-  const current = ref(0)      // the project shown on the project page
-  const rolling = ref(true)   // whether the clock turns by itself
-  const t = computed(() => site[locale.value])
-  const ui = computed(() => t.value.ui)
-  const toggle = () => { locale.value = locale.value === 'en' ? 'fr' : 'en' }
-  return { locale, current, rolling, t, ui, toggle }
+  /** the project shown on the project page */
+  const current = ref(0)
+  /** whether the clock turns by itself */
+  const rolling = ref(true)
+
+  const content = computed(() => loadContent(locale.value))
+  const ui = computed(() => labels[locale.value])
+  const toggleLocale = () => {
+    locale.value = locale.value === 'en' ? 'fr' : 'en'
+  }
+
+  return { locale, current, rolling, content, ui, toggleLocale }
 })

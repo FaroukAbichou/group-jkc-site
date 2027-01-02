@@ -1,37 +1,49 @@
 <script setup lang="ts">
-import { nextTick, onBeforeUnmount, onMounted, watch } from 'vue'
-import gsap from 'gsap'
-import Lenis from 'lenis'
-import { useSite } from './stores/site'
-import { startSite } from './motion/site'
-import SiteHeader from './components/SiteHeader.vue'
-import StartScreen from './components/StartScreen.vue'
-import ClockBrowser from './components/ClockBrowser.vue'
-import AgencyPage from './components/AgencyPage.vue'
-import MethodPage from './components/MethodPage.vue'
-import ContactPage from './components/ContactPage.vue'
-import ProjectPage from './components/ProjectPage.vue'
-import ProjectList from './components/ProjectList.vue'
-import CursorRing from './components/CursorRing.vue'
+import { startMotion } from '~/motion'
 
+const LANGUAGE_KEY = 'language'
 const site = useSite()
-let motion: ReturnType<typeof startSite> | undefined
+let motion: ReturnType<typeof startMotion> | undefined
+
+/** The visitor's last choice, or the language of the browser. */
+function preferredLanguage() {
+  let saved: string | null = null
+  try {
+    saved = localStorage.getItem(LANGUAGE_KEY)
+  } catch {
+    /* some browsers block storage */
+  }
+  return (saved ?? navigator.language).startsWith('fr') ? 'fr' : 'en'
+}
 
 onMounted(() => {
-  motion = startSite({
-    gsap, Lenis,
-    text: () => site.t,
-    onProject: (i) => { site.current = i },
-    onRoll: (on) => { site.rolling = on },
+  motion = startMotion({
+    projects: () => site.content.projects,
+    ui: () => site.ui,
+    siteName: () => site.content.settings.name,
+    timeZone: () => site.content.settings.timeZone,
+    onProject: (i) => {
+      site.current = i
+    },
+    onRoll: (rolling) => {
+      site.rolling = rolling
+    },
   })
-  try { if ((localStorage.getItem('lang') ?? navigator.language).startsWith('fr')) site.locale = 'fr' } catch { /* storage can be blocked */ }
+  site.locale = preferredLanguage()
 })
-watch(() => site.locale, async (lang) => {
-  document.documentElement.lang = lang
-  try { localStorage.setItem('lang', lang) } catch { /* storage can be blocked */ }
-  await nextTick()
-  motion?.refresh()
-})
+watch(
+  () => site.locale,
+  async (locale) => {
+    document.documentElement.lang = locale
+    try {
+      localStorage.setItem(LANGUAGE_KEY, locale)
+    } catch {
+      /* some browsers block storage */
+    }
+    await nextTick()
+    motion?.refresh()
+  },
+)
 onBeforeUnmount(() => motion?.stop())
 </script>
 

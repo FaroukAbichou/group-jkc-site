@@ -1,0 +1,450 @@
+# The editing forms for app.pagescms.org. They describe the files in /content.
+# When you change a form here, change app/content/schema.ts too. `npm run check` compares them.
+
+media:
+  input: public/img
+  output: /img
+  extensions: [jpg, jpeg, png, webp, mp4]
+  rename: safe
+
+settings:
+  content:
+    merge: true
+  commit:
+    identity: user
+    templates:
+      create: 'Content: add {path}'
+      update: 'Content: update {path}'
+      delete: 'Content: remove {path}'
+
+components:
+  # One short line, in both languages
+  line:
+    type: object
+    fields:
+      - { name: en, label: English, type: string, required: true }
+      - { name: fr, label: French, type: string, description: Leave empty to show the English. }
+  # A paragraph, in both languages
+  paragraph:
+    type: object
+    fields:
+      - { name: en, label: English, type: text, required: true }
+      - { name: fr, label: French, type: text, description: Leave empty to show the English. }
+  optional-line:
+    type: object
+    fields:
+      - { name: en, label: English, type: string }
+      - { name: fr, label: French, type: string }
+  optional-paragraph:
+    type: object
+    fields:
+      - { name: en, label: English, type: text }
+      - { name: fr, label: French, type: text }
+  background:
+    type: select
+    label: Background
+    default: own
+    options:
+      values:
+        - { value: own, label: Project color }
+        - { value: light, label: Light }
+        - { value: dark, label: Dark }
+        - { value: red, label: Red }
+
+content:
+  - name: projects
+    label: Projects
+    type: collection
+    path: content/projects
+    format: json
+    filename: '{fields.address}.json'
+    view:
+      fields: [name.en, order, visible]
+      primary: name.en
+      sort: [order, name.en]
+      search: [name.en, client.en]
+      default: { sort: order, order: asc }
+    fields:
+      - { name: visible, label: Show on the website, type: boolean, default: true, description: Switch off to hide the project without deleting it. }
+      - { name: order, label: Position on the clock, type: number, required: true, default: 100, description: "Small numbers come first. Use 10, 20, 30 so there is room in between." }
+      - name: address
+        label: Web address
+        type: string
+        required: true
+        description: "The end of the link to this project, for example serafino. Do not change it after sharing the link."
+        pattern: { regex: '^[a-z0-9-]+$', message: 'Use only small letters, numbers and dashes' }
+      - { name: name, label: Name, component: line }
+      - { name: client, label: "Client, full name", component: line }
+      - { name: kind, label: Type of work, component: line }
+      - { name: where, label: Place and date, component: line }
+      - { name: summary, label: Summary, component: paragraph, description: Two or three sentences at the top of the project page. }
+      - name: work
+        label: What we did
+        component: line
+        list:
+          min: 1
+          collapsible: { collapsed: true, summary: '{en}' }
+      - { name: cover, label: Main picture, type: image, required: true, description: "Square, at least 1500 pixels wide. Shown on the clock and at the top of the page." }
+      - { name: coverAlt, label: Description of the main picture, component: optional-line, description: For people who cannot see it. Say what the picture shows. }
+      - name: theme
+        label: Colors
+        type: select
+        required: true
+        default: paper
+        options:
+          values:
+            - { value: paper, label: Off-white with black text }
+            - { value: stone, label: Gray with black text }
+            - { value: graphite, label: Dark gray with white text }
+            - { value: black, label: Black with white text }
+            - { value: red, label: Red with white text }
+      - { name: illustrations, label: Show the note about illustrations, type: boolean, default: false, description: Switch off once every picture and drawing in this project is the real work. }
+      - name: sections
+        label: Case study
+        type: block
+        description: Add, remove and drag sections to tell the story.
+        blockKey: type
+        list:
+          collapsible: { collapsed: true }
+        blocks:
+          - name: text
+            label: Large text
+            fields:
+              - { name: tone, component: background }
+              - { name: title, label: Title, component: line }
+              - { name: body, label: Main sentence, component: paragraph }
+              - { name: more, label: Smaller text, component: optional-paragraph }
+          - name: picture
+            label: Full-width picture
+            fields:
+              - { name: tone, component: background }
+              - { name: picture, label: Picture, type: image, required: true }
+              - { name: alt, label: Description of the picture, component: optional-line }
+          - name: pair
+            label: Two pictures with text
+            fields:
+              - { name: tone, component: background }
+              - { name: title, label: Title, component: line }
+              - { name: body, label: Text, component: paragraph }
+              - { name: left, label: Large picture on the left, type: image, required: true }
+              - { name: right, label: Smaller picture on the right, type: image, required: true }
+          - name: video
+            label: Video
+            fields:
+              - { name: tone, component: background }
+              - { name: title, label: Title, component: line }
+              - { name: link, label: Video link, type: string, required: true, description: "The full address on YouTube or Vimeo." }
+              - { name: picture, label: Picture shown before it plays, type: image, required: true }
+          - name: numbers
+            label: Big numbers
+            fields:
+              - { name: tone, component: background }
+              - name: items
+                label: Numbers
+                type: object
+                list:
+                  min: 1
+                  max: 4
+                  collapsible: { collapsed: true, summary: '{number} {label.en}' }
+                fields:
+                  - { name: number, label: Number, type: number, required: true }
+                  - { name: suffix, label: "Sign after it, such as + or %", type: string }
+                  - { name: label, label: What it counts, component: line }
+          - name: chapters
+            label: Steps beside a picture
+            fields:
+              - { name: tone, component: background }
+              - { name: title, label: Title, component: line }
+              - { name: picture, label: Picture, type: image, required: true }
+              - name: items
+                label: Steps
+                type: object
+                list:
+                  min: 1
+                  collapsible: { collapsed: true, summary: '{index}. {title.en}' }
+                fields:
+                  - { name: title, label: Title, component: line }
+                  - { name: text, label: Text, component: paragraph }
+          - name: quote
+            label: Quote
+            fields:
+              - { name: tone, component: background }
+              - { name: words, label: Quote, component: paragraph }
+              - { name: who, label: Who said it, type: string, required: true }
+              - { name: role, label: Their role, component: line }
+          - name: rail
+            label: Sideways gallery
+            fields:
+              - { name: tone, component: background }
+              - { name: title, label: Title, component: line }
+              - { name: body, label: Text, component: paragraph }
+              - name: items
+                label: Items
+                type: object
+                list:
+                  min: 2
+                  max: 12
+                  collapsible: { collapsed: true, summary: '{index}. {label.en}' }
+                fields:
+                  - { name: label, label: Label, component: line }
+                  - { name: picture, label: Picture, type: image, description: Replaces the drawing below. }
+                  - name: art
+                    label: Drawing
+                    type: select
+                    required: true
+                    default: fire
+                    options:
+                      values:
+                        - { value: fire, label: Fire }
+                        - { value: tornado, label: Tornado }
+                        - { value: quake, label: Earthquake }
+                        - { value: hurricane, label: Hurricane }
+          - name: brochure
+            label: Brochure that opens
+            fields:
+              - { name: tone, component: background }
+              - { name: title, label: Title, component: line }
+              - { name: body, label: Text, component: paragraph }
+              - { name: cover, label: Words on the cover, component: line }
+              - { name: picture, label: Picture inside, type: image, required: true }
+              - { name: leftPage, label: Words on the left page, component: line }
+              - { name: rightPage, label: Words on the right page, component: line }
+          - name: browser
+            label: Website preview
+            fields:
+              - { name: tone, component: background }
+              - { name: title, label: Title, component: line }
+              - { name: body, label: Text, component: paragraph }
+              - { name: layout, label: Layout, type: select, required: true, default: site, options: { values: [{ value: site, label: Website }, { value: shop, label: Shop }] } }
+              - { name: url, label: Words in the address bar, type: string, required: true }
+              - { name: name, label: Name in the menu, component: line }
+              - { name: head, label: Headline, component: line }
+              - name: menu
+                label: Menu
+                component: line
+                list:
+                  min: 1
+                  max: 5
+                  collapsible: { collapsed: true, summary: '{en}' }
+              - { name: picture, label: Picture, type: image, required: true }
+              - { name: secondPicture, label: Second picture for the shop, type: image }
+          - name: icons
+            label: Icons
+            fields:
+              - { name: tone, component: background }
+              - { name: title, label: Title, component: line }
+              - { name: body, label: Text, component: paragraph }
+              - name: items
+                label: Items
+                type: object
+                list:
+                  min: 2
+                  max: 8
+                  collapsible: { collapsed: true, summary: '{index}. {label.en}' }
+                fields:
+                  - { name: label, label: Label, component: line }
+                  - { name: picture, label: Picture, type: image, description: Replaces the drawing below. }
+                  - name: art
+                    label: Drawing
+                    type: select
+                    required: true
+                    default: navigation
+                    options:
+                      values:
+                        - { value: navigation, label: Compass }
+                        - { value: ocean, label: Waves }
+                        - { value: coast, label: Shore }
+                        - { value: crowd, label: Circles }
+          - name: grid
+            label: Moving data grid
+            fields:
+              - { name: tone, component: background }
+              - { name: title, label: Title, component: line }
+              - { name: body, label: Text, component: paragraph }
+          - name: words
+            label: Giant moving words
+            fields:
+              - { name: tone, component: background }
+              - name: items
+                label: Words
+                component: line
+                list:
+                  min: 3
+                  collapsible: { collapsed: true, summary: '{en}' }
+          - name: posters
+            label: Posters
+            fields:
+              - { name: tone, component: background }
+              - { name: title, label: Title, component: line }
+              - { name: body, label: Text, component: paragraph }
+              - { name: event, label: Small text on every poster, component: line }
+              - name: items
+                label: Items
+                type: object
+                list:
+                  min: 2
+                  max: 6
+                  collapsible: { collapsed: true, summary: '{index}. {label.en}' }
+                fields:
+                  - { name: label, label: Label, component: line }
+                  - { name: picture, label: Picture, type: image, description: Replaces the drawing below. }
+                  - name: art
+                    label: Drawing
+                    type: select
+                    required: true
+                    default: talent
+                    options:
+                      values:
+                        - { value: talent, label: Arches }
+                        - { value: film, label: Film reel }
+                        - { value: gallery, label: Frames }
+          - name: swatches
+            label: Materials
+            fields:
+              - { name: tone, component: background }
+              - { name: title, label: Title, component: line }
+              - { name: body, label: Text, component: paragraph }
+              - name: items
+                label: Items
+                type: object
+                list:
+                  min: 2
+                  max: 7
+                  collapsible: { collapsed: true, summary: '{index}. {label.en}' }
+                fields:
+                  - { name: label, label: Label, component: line }
+                  - { name: picture, label: Picture, type: image, description: Replaces the drawing below. }
+                  - name: art
+                    label: Drawing
+                    type: select
+                    required: true
+                    default: gold
+                    options:
+                      values:
+                        - { value: gold, label: Gold }
+                        - { value: silver, label: Silver }
+                        - { value: platinum, label: Platinum }
+                        - { value: gem, label: Gem }
+                        - { value: pearl, label: Pearl }
+          - name: reveal
+            label: Picture that grows
+            fields:
+              - { name: tone, component: background }
+              - { name: title, label: Title, component: line }
+              - { name: picture, label: Picture, type: image, required: true }
+  - name: agency
+    label: Agency page
+    type: file
+    path: content/agency.json
+    format: json
+    operations: { create: false, rename: false, delete: false }
+    fields:
+      - { name: intro, label: Introduction, component: paragraph }
+      - { name: picture, label: Picture, type: image, required: true }
+      - { name: statement, label: Large statement, component: paragraph, description: Lights up word by word while scrolling. }
+      - { name: servicesTitle, label: Services title, component: line }
+      - name: services
+        label: Services
+        type: object
+        list:
+          min: 1
+          collapsible: { collapsed: true, summary: '{index}. {title.en}' }
+        fields:
+          - { name: title, label: Title, component: line }
+          - { name: text, label: Text, component: paragraph }
+          - { name: picture, label: Picture, type: image, required: true }
+      - { name: aboutTitle, label: About title, component: line }
+      - name: about
+        label: About
+        type: object
+        list:
+          min: 0
+          collapsible: { collapsed: true, summary: '{index}. {title.en}' }
+        fields:
+          - { name: title, label: Title, component: line }
+          - { name: text, label: Text, component: paragraph }
+      - { name: clientsTitle, label: Clients title, component: line }
+      - name: clients
+        label: Clients
+        component: line
+        list:
+          min: 0
+          collapsible: { collapsed: true, summary: '{en}' }
+      - { name: teamTitle, label: Team title, component: line }
+      - name: team
+        label: Team
+        type: object
+        list:
+          min: 0
+          collapsible: { collapsed: true, summary: '{index}. {name}' }
+        fields:
+          - { name: name, label: Name, type: string, required: true }
+          - { name: role, label: Role, component: line }
+          - { name: photo, label: Photo, type: image, description: "Square. Without one, the initials are shown." }
+  - name: method
+    label: Method page
+    type: file
+    path: content/method.json
+    format: json
+    operations: { create: false, rename: false, delete: false }
+    fields:
+      - { name: intro, label: Introduction, component: paragraph }
+      - name: stages
+        label: Stages
+        type: object
+        list:
+          min: 2
+          max: 8
+          collapsible: { collapsed: true, summary: '{index}. {title.en}' }
+        fields:
+          - { name: title, label: Title, component: line }
+          - { name: text, label: Text, component: paragraph }
+      - { name: principlesTitle, label: Principles title, component: line }
+      - name: principles
+        label: Principles
+        type: object
+        list:
+          min: 0
+          collapsible: { collapsed: true, summary: '{index}. {title.en}' }
+        fields:
+          - { name: title, label: Title, component: line }
+          - { name: text, label: Text, component: paragraph }
+  - name: settings
+    label: Settings and contact
+    type: file
+    path: content/settings.json
+    format: json
+    operations: { create: false, rename: false, delete: false }
+    fields:
+      - { name: approved, label: The site is approved, type: boolean, description: "Switch on for the launch. It removes the concept notes and lets search engines list the site." }
+      - { name: name, label: Agency name, type: string, required: true }
+      - { name: tagline, label: Tagline on the start page, component: line }
+      - { name: startPicture, label: Picture on the start page, type: image, required: true }
+      - { name: startFilm, label: Film on the start page, type: file, options: { extensions: [mp4] }, description: "An mp4 without sound, under 5 MB. Optional." }
+      - { name: clockHint, label: Help text beside the clock, component: line }
+      - name: email
+        label: Email
+        type: string
+        description: Shown in the contact panel. Leave empty to hide it.
+        pattern: { regex: '^$|^[^@ ]+@[^@ ]+\.[^@ ]+$', message: 'This email address is not complete' }
+      - { name: phone, label: Phone, type: string, description: Leave empty to hide it. }
+      - { name: contactPage, label: Link to a contact page, type: string, description: "Starts with https://. Leave empty to hide it." }
+      - { name: website, label: Website, type: string, description: Leave empty to hide it. }
+      - name: offices
+        label: Offices
+        component: line
+        list:
+          min: 1
+          collapsible: { collapsed: true, summary: '{en}' }
+      - { name: timeZone, label: Time zone of the contact clock, type: string, required: true, description: "For example America/Toronto." }
+      - name: social
+        label: Social media
+        type: object
+        list:
+          min: 0
+          collapsible: { collapsed: true, summary: '{label}' }
+        fields:
+          - { name: label, label: Name, type: string, required: true }
+          - { name: link, label: Link, type: string, required: true }
+      - { name: description, label: Description for search engines, type: text, required: true }
+      - { name: siteUrl, label: Address of this website, type: string, required: true, description: Ask your developer before changing this. }

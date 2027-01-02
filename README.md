@@ -1,38 +1,66 @@
-# Group JKC site
+# Group JKC website
 
-Nuxt 4, Vue 3, TypeScript, Pinia, GSAP and Lenis. No UI kit and no Tailwind: the CSS is written by hand.
+A portfolio site built around a clock: each project is an hour, and the hand turns to the next one.
+Nuxt 4, Vue 3, TypeScript, Pinia, GSAP and Lenis. The CSS is written by hand, with no UI kit.
 
-## Run it
+| You want to                                                 | Read                                 |
+| ----------------------------------------------------------- | ------------------------------------ |
+| Change text, pictures or projects                           | [docs/EDITING.md](docs/EDITING.md)   |
+| Launch, connect the editor, move to another domain or owner | [docs/HANDOVER.md](docs/HANDOVER.md) |
+| Work on the code                                            | this page                            |
+
+## Start
+
 Needs Node 22 or newer.
 
     npm install
-    npm run dev        # http://localhost:3000
-    npm run generate   # static site in .output/public, ready for any web host
+    npm run dev          # http://localhost:3000
 
-## GitHub Pages
-Every push to `main` builds the site and puts it online, through `.github/workflows/pages.yml`.
+| Command             | What it does                                                                            |
+| ------------------- | --------------------------------------------------------------------------------------- |
+| `npm run check`     | Checks the content: missing text, pictures, wrong links, editor forms that do not match |
+| `npm run typecheck` | Checks the code                                                                         |
+| `npm run generate`  | Builds the static site into `.output/public` and shrinks large pictures                 |
+| `npm run serve`     | Serves that build on http://localhost:4173                                              |
+| `npm test`          | Tests the build in a browser, on a computer and a phone screen                          |
+| `npm run verify`    | All of the above in order. Run it before pushing                                        |
+| `npm run format`    | Formats the code                                                                        |
 
-## Where things are
-| To change | Open |
-|---|---|
-| Any text, project, team member or color per project, in English and French | `app/content/site.ts` |
-| The case studies: text, order and kinds of sections | `app/content/stories.ts` |
-| How a kind of section looks | `app/components/story/` |
-| Speed of the clock, how tightly it follows, length of a project change | the settings at the top of `app/motion/site.ts` |
-| Colors, type and grid | `app/assets/base.css` |
-| Loading screen and start page | `app/components/StartScreen.vue` |
-| Layout of a page | `app/components/` |
-| Pictures | `public/img/` |
+The first time, install the test browser with `npx playwright install chromium`.
 
-## Add a project
-1. Add it to `projects` in **both** languages in `app/content/site.ts`, and give its `id` colors in `look`.
-2. Add `public/img/<id>.jpg` (square, 1000 px) and `public/img/<id>-2.jpg` (wide, 1500 x 900).
-3. Write its story in `app/content/stories.ts`, in both languages.
+## Folders
 
-The clock adds the extra hour by itself.
+    content/            everything the site says, as JSON, in English and French
+      projects/         one file per project, with its case study
+      agency.json  method.json  settings.json
+    public/img/         pictures and the start film
+    .pages.yml          the forms of the online editor
+    app/
+      content/          the rules for the content (schema), languages, color themes, button labels
+      components/       the pages
+        story/          one component for each kind of case study section
+      motion/           all animation. Start at index.ts, tune speeds in settings.ts
+      stores/site.ts    language and what is on screen
+      assets/base.css   colors, type and grid
+    scripts/            content check, picture optimizer, local server
+    tests/              browser tests
 
-## Before launch
-- Replace the stand-in pictures with real project photos.
-- Add the email address in `ContactPage.vue` (a comment marks the spot).
-- Confirm the four Method stages: they are a draft, not taken from Group JKC.
-- Remove the `noindex` line in `nuxt.config.ts` and the "Concept redesign" line (`draft` in the content file).
+## How it fits together
+
+- **Content** is read at build time. Every text is a pair, `{ "en": "…", "fr": "…" }`, and the site picks one. Empty French falls back to English.
+- **Vue draws, `app/motion` animates.** Vue never animates and the motion code never writes copy, except for the three rolling lines beside the clock.
+- **The address bar is the single source of truth** for where the visitor is: `#start`, `#work`, `#agency`, `#method`, `#contact`, or a project such as `#serafino`. Links only change the address, and `motion/router.ts` decides how to get there.
+- **Scroll effects** need no JavaScript of their own. Mark an element with `class="rv"`, `data-count`, `data-p` or `data-pin`, as described in `motion/reveal.ts`.
+- **Less motion:** everything works, without animation, for visitors who ask their device for less motion.
+
+## Add a kind of case study section
+
+1. Make `app/components/story/StoryName.vue`.
+2. Describe its fields in `app/content/schema.ts`.
+3. List it in `app/components/story/StorySections.vue`.
+4. Add its form to `.pages.yml`. `npm run check` tells you if a field is missing.
+
+## Publishing
+
+Every push to `main` runs `.github/workflows/publish.yml`: content check, type check, build, browser tests, publish.
+If any step fails nothing is published, and visitors keep the last good version.

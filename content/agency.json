@@ -1,0 +1,205 @@
+{
+  "intro": {
+    "en": "A borderless creative agency, directed from Montreal, with teams in Canada, Asia and the United States.",
+    "fr": "Une agence créative sans frontières, dirigée depuis Montréal, avec des équipes au Canada, en Asie et aux États-Unis."
+  },
+  "picture": "/img/studio.jpg",
+  "statement": {
+    "en": "For more than 20 years we have helped organizations of every size grow, with brands that take a stand, events people want to attend and websites that tell their story.",
+    "fr": "Depuis plus de 20 ans, nous aidons des organisations de toutes tailles à grandir, avec des marques qui s’affirment, des événements où l’on veut être et des sites qui racontent leur histoire."
+  },
+  "servicesTitle": {
+    "en": "What we do",
+    "fr": "Ce que nous faisons"
+  },
+  "services": [
+    {
+      "title": {
+        "en": "Strategy",
+        "fr": "Stratégie"
+      },
+      "text": {
+        "en": "We turn your goals into a clear plan: who to reach, what to say and where to say it.",
+        "fr": "Nous transformons vos objectifs en un plan clair : à qui parler, quoi dire et où le dire."
+      },
+      "picture": "/img/slgo.jpg"
+    },
+    {
+      "title": {
+        "en": "Branding",
+        "fr": "Image de marque"
+      },
+      "text": {
+        "en": "Names, identities and guidelines that give you a point of view people recognize.",
+        "fr": "Des noms, des identités et des guides qui vous donnent un point de vue reconnaissable."
+      },
+      "picture": "/img/polykar.jpg"
+    },
+    {
+      "title": {
+        "en": "Art direction",
+        "fr": "Direction artistique"
+      },
+      "text": {
+        "en": "One visual idea, carried through photography, film, print and screen.",
+        "fr": "Une idée visuelle, portée par la photo, le film, l’imprimé et l’écran."
+      },
+      "picture": "/img/serafino.jpg"
+    },
+    {
+      "title": {
+        "en": "Event marketing",
+        "fr": "Événementiel"
+      },
+      "text": {
+        "en": "Identity, promotion and materials for events, from the first announcement to the last guest.",
+        "fr": "Identité, promotion et supports, de la première annonce au dernier invité."
+      },
+      "picture": "/img/jubilee.jpg"
+    },
+    {
+      "title": {
+        "en": "UI and UX design",
+        "fr": "Design UI et UX"
+      },
+      "text": {
+        "en": "Sites and apps that are simple to use, planned around the people who need them.",
+        "fr": "Des sites et des applications simples, pensés pour les personnes qui s’en servent."
+      },
+      "picture": "/img/focus.jpg"
+    },
+    {
+      "title": {
+        "en": "Web development",
+        "fr": "Développement web"
+      },
+      "text": {
+        "en": "Front end and back end built together, including online shops and sites your team can update.",
+        "fr": "L’interface et le serveur conçus ensemble, y compris des boutiques et des sites que votre équipe peut modifier."
+      },
+      "picture": "/img/studio.jpg"
+    }
+  ],
+  "aboutTitle": {
+    "en": "How we work",
+    "fr": "Notre façon de travailler"
+  },
+  "about": [
+    {
+      "title": {
+        "en": "Global but local",
+        "fr": "Mondial et local"
+      },
+      "text": {
+        "en": "A core team in Montreal leads every project and brings in specialists from Canada, Asia and the United States.",
+        "fr": "Une équipe centrale à Montréal dirige chaque projet et fait appel à des spécialistes au Canada, en Asie et aux États-Unis."
+      }
+    },
+    {
+      "title": {
+        "en": "One team, start to finish",
+        "fr": "Une équipe, du début à la fin"
+      },
+      "text": {
+        "en": "We choose the right people for you, and they work beside your own team from planning to launch, in print and online.",
+        "fr": "Nous choisissons les bonnes personnes pour vous. Elles travaillent avec votre équipe, de la planification au lancement, sur papier comme en ligne."
+      }
+    },
+    {
+      "title": {
+        "en": "Does design matter?",
+        "fr": "Le design, est-ce important ?"
+      },
+      "text": {
+        "en": "We think it matters more than ever. It shapes the things you use every day, and it can do real good.",
+        "fr": "Plus que jamais, selon nous. Il façonne les objets de tous les jours, et il peut faire beaucoup de bien."
+      }
+    },
+    {
+      "title": {
+        "en": "Giving back",
+        "fr": "Redonner"
+      },
+      "text": {
+        "en": "Each year we give creative services to non-profits such as The World Partnership Golf, which raises funds to fight poverty in Africa and Asia.",
+        "fr": "Chaque année, nous offrons des services créatifs à des organismes comme The World Partnership Golf, qui recueille des fonds contre la pauvreté en Afrique et en Asie."
+      }
+    }
+  ],
+  "clientsTitle": {
+    "en": "Who we work with",
+    "fr": "Avec qui nous travaillons"
+  },
+  "clients": [
+    {
+      "en": "Focus USA",
+      "fr": "Focus USA"
+    },
+    {
+      "en": "La Fondation Polykar",
+      "fr": "La Fondation Polykar"
+    },
+    {
+      "en": "Jubilee Arts",
+      "fr": "Jubilee Arts"
+    },
+    {
+      "en": "St. Lawrence Global Observatory",
+      "fr": "Observatoire global du Saint-Laurent"
+    },
+    {
+      "en": "Serafino",
+      "fr": "Serafino"
+    },
+    {
+      "en": "The World Partnership Golf",
+      "fr": "The World Partnership Golf"
+    }
+  ],
+  "teamTitle": {
+    "en": "Who we are",
+    "fr": "Qui nous sommes"
+  },
+  "team": [
+    {
+      "name": "Karim Jeraj",
+      "role": {
+        "en": "Founder",
+        "fr": "Fondateur"
+      },
+      "photo": ""
+    },
+    {
+      "name": "Melanie Bergeron",
+      "role": {
+        "en": "Media strategy",
+        "fr": "Stratégie média"
+      },
+      "photo": ""
+    },
+    {
+      "name": "Heather Hodgman",
+      "role": {
+        "en": "Content strategy",
+        "fr": "Stratégie de contenu"
+      },
+      "photo": ""
+    },
+    {
+      "name": "Simon Jutras",
+      "role": {
+        "en": "Project management",
+        "fr": "Gestion de projet"
+      },
+      "photo": ""
+    },
+    {
+      "name": "Tovo Razakaria",
+      "role": {
+        "en": "System administration",
+        "fr": "Administration des systèmes"
+      },
+      "photo": ""
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "approved": false,
+  "name": "Group JKC",
+  "siteUrl": "https://faroukabichou.github.io/group-jkc-site/",
+  "description": "Group JKC is a borderless creative agency with offices in Montreal and Toronto.",
+  "tagline": {
+    "en": "A borderless creative agency for your business, your brand or your event.",
+    "fr": "Une agence créative sans frontières pour votre entreprise, votre marque ou votre événement."
+  },
+  "clockHint": {
+    "en": "A borderless creative agency. Scroll, drag or use the arrow keys to turn the clock.",
+    "fr": "Une agence créative sans frontières. Faites défiler, glissez ou utilisez les flèches pour tourner l’horloge."
+  },
+  "startFilm": "/img/start.mp4",
+  "startPicture": "/img/start.jpg",
+  "email": "",
+  "phone": "",
+  "contactPage": "https://groupjkc.com/en/contact-us/",
+  "website": "groupjkc.com",
+  "offices": [
+    {
+      "en": "Montreal, Canada",
+      "fr": "Montréal, Canada"
+    },
+    {
+      "en": "Toronto, Canada",
+      "fr": "Toronto, Canada"
+    }
+  ],
+  "timeZone": "America/Toronto",
+  "social": []
+}

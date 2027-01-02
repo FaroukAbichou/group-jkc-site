@@ -1,0 +1,237 @@
+{
+  "address": "slgo",
+  "order": 40,
+  "visible": true,
+  "illustrations": true,
+  "theme": "graphite",
+  "name": {
+    "en": "SLGO",
+    "fr": "OGSL"
+  },
+  "client": {
+    "en": "St. Lawrence Global Observatory",
+    "fr": "Observatoire global du Saint-Laurent"
+  },
+  "kind": {
+    "en": "Rebrand and website",
+    "fr": "Nouvelle image et site web"
+  },
+  "where": {
+    "en": "St. Lawrence River",
+    "fr": "Fleuve Saint-Laurent"
+  },
+  "cover": "/img/slgo.jpg",
+  "coverAlt": {
+    "en": "",
+    "fr": ""
+  },
+  "summary": {
+    "en": "The observatory opens up live data about the river and its ecosystem. We renewed its identity, drew four icons from the letter O in its logo, and built a bilingual website of more than 500 pages.",
+    "fr": "L’observatoire donne accès à des données en direct sur le fleuve et son écosystème. Nous avons renouvelé son identité, dessiné quatre icônes à partir de la lettre O de son logo et créé un site bilingue de plus de 500 pages."
+  },
+  "work": [
+    {
+      "en": "Identity",
+      "fr": "Identité"
+    },
+    {
+      "en": "Icon set",
+      "fr": "Jeu d’icônes"
+    },
+    {
+      "en": "Data visualization",
+      "fr": "Visualisation de données"
+    },
+    {
+      "en": "Website in English and French",
+      "fr": "Site en français et en anglais"
+    }
+  ],
+  "sections": [
+    {
+      "type": "text",
+      "tone": "own",
+      "title": {
+        "en": "The brief",
+        "fr": "Le mandat"
+      },
+      "body": {
+        "en": "Many organizations study the St. Lawrence all the time. Make everything they know visible in one place.",
+        "fr": "De nombreuses organisations étudient le Saint-Laurent en permanence. Il fallait rendre leur savoir visible en un seul endroit."
+      },
+      "more": {
+        "en": "The observatory was created in 2005 by government, academic and community organizations. It describes itself as the first integrated ocean observing system in Canada, and it shares data that helps protect the river over the long term.",
+        "fr": "L’observatoire a été créé en 2005 par des organismes gouvernementaux, universitaires et communautaires. Il se présente comme le premier système intégré d’observation océanique au Canada et partage des données qui aident à protéger le fleuve à long terme."
+      }
+    },
+    {
+      "type": "icons",
+      "tone": "light",
+      "title": {
+        "en": "It starts with an O",
+        "fr": "Tout part d’un O"
+      },
+      "body": {
+        "en": "The observatory sorts its information into four categories. We built an icon for each one from the letter O in the logo.",
+        "fr": "L’observatoire classe ses informations en quatre catégories. Nous avons dessiné une icône pour chacune à partir de la lettre O du logo."
+      },
+      "items": [
+        {
+          "art": "navigation",
+          "label": {
+            "en": "Navigation",
+            "fr": "Navigation"
+          }
+        },
+        {
+          "art": "ocean",
+          "label": {
+            "en": "Oceanography",
+            "fr": "Océanographie"
+          }
+        },
+        {
+          "art": "coast",
+          "label": {
+            "en": "Coastal uses",
+            "fr": "Usages côtiers"
+          }
+        },
+        {
+          "art": "crowd",
+          "label": {
+            "en": "Crowdsourcing",
+            "fr": "Données citoyennes"
+          }
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "tone": "own",
+      "title": {
+        "en": "A grid over the river",
+        "fr": "Une grille sur le fleuve"
+      },
+      "body": {
+        "en": "The main visual lays a net of data over the St. Lawrence. Where the lines cross, organizations meet. Move over it to see it react.",
+        "fr": "Le visuel principal pose un filet de données sur le Saint-Laurent. Là où les lignes se croisent, les organisations se rencontrent. Passez dessus pour le voir réagir."
+      }
+    },
+    {
+      "type": "picture",
+      "tone": "own",
+      "picture": "/img/slgo-2.jpg"
+    },
+    {
+      "type": "numbers",
+      "tone": "red",
+      "items": [
+        {
+          "number": 500,
+          "suffix": "+",
+          "label": {
+            "en": "pages",
+            "fr": "pages"
+          }
+        },
+        {
+          "number": 2,
+          "label": {
+            "en": "languages, English and French",
+            "fr": "langues, le français et l’anglais"
+          }
+        },
+        {
+          "number": 4,
+          "label": {
+            "en": "categories of data",
+            "fr": "catégories de données"
+          }
+        }
+      ]
+    },
+    {
+      "type": "chapters",
+      "tone": "own",
+      "title": {
+        "en": "Deep, but never lost",
+        "fr": "Profond, sans se perdre"
+      },
+      "picture": "/img/slgo-3.jpg",
+      "items": [
+        {
+          "title": {
+            "en": "A menu for a deep site",
+            "fr": "Un menu pour un site profond"
+          },
+          "text": {
+            "en": "With so many levels, the standard menu was not enough. We customized it so people can always find the way down and back.",
+            "fr": "Avec autant de niveaux, le menu standard ne suffisait pas. Nous l’avons adapté pour que chacun puisse descendre et remonter facilement."
+          }
+        },
+        {
+          "title": {
+            "en": "Written to be read",
+            "fr": "Écrit pour être lu"
+          },
+          "text": {
+            "en": "Pages were shaped so that partners and the public can take in complex content with ease.",
+            "fr": "Les pages ont été pensées pour que les partenaires et le public comprennent facilement des contenus complexes."
+          }
+        },
+        {
+          "title": {
+            "en": "Easy to keep current",
+            "fr": "Facile à tenir à jour"
+          },
+          "text": {
+            "en": "The site runs on Drupal and works on every screen, and the observatory’s team can update it themselves.",
+            "fr": "Le site fonctionne avec Drupal et s’adapte à tous les écrans, et l’équipe de l’observatoire peut le modifier elle-même."
+          }
+        }
+      ]
+    },
+    {
+      "type": "browser",
+      "tone": "light",
+      "layout": "site",
+      "url": "ogsl.ca",
+      "title": {
+        "en": "Four doors into the data",
+        "fr": "Quatre portes vers les données"
+      },
+      "body": {
+        "en": "The four categories shape the site, so visitors begin with what they need and go deeper from there.",
+        "fr": "Les quatre catégories structurent le site. On commence par ce que l’on cherche, puis on va plus loin."
+      },
+      "name": {
+        "en": "SLGO",
+        "fr": "OGSL"
+      },
+      "menu": [
+        {
+          "en": "Navigation",
+          "fr": "Navigation"
+        },
+        {
+          "en": "Oceanography",
+          "fr": "Océanographie"
+        },
+        {
+          "en": "Coastal uses",
+          "fr": "Usages côtiers"
+        },
+        {
+          "en": "Crowdsourcing",
+          "fr": "Données citoyennes"
+        }
+      ],
+      "picture": "/img/slgo-2.jpg",
+      "head": {
+        "en": "The river, live",
+        "fr": "Le fleuve, en direct"
+      }
+    }
+  ]
+}

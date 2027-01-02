@@ -1,0 +1,220 @@
+{
+  "address": "jubilee",
+  "order": 30,
+  "visible": true,
+  "illustrations": true,
+  "theme": "stone",
+  "name": {
+    "en": "Jubilee Arts",
+    "fr": "Jubilee Arts"
+  },
+  "client": {
+    "en": "Jubilee Arts",
+    "fr": "Jubilee Arts"
+  },
+  "kind": {
+    "en": "Event branding",
+    "fr": "Image de marque d’événement"
+  },
+  "where": {
+    "en": "Lisbon, 2018",
+    "fr": "Lisbonne, 2018"
+  },
+  "cover": "/img/jubilee.jpg",
+  "coverAlt": {
+    "en": "",
+    "fr": ""
+  },
+  "summary": {
+    "en": "The first International Arts Festival brought a talent showcase, a film festival and an art gallery to Lisbon. One identity holds all three together and carried the launch worldwide.",
+    "fr": "Le premier International Arts Festival a réuni à Lisbonne un concours de talents, un festival de films et une galerie d’art. Une seule identité relie les trois et a porté le lancement dans le monde entier."
+  },
+  "work": [
+    {
+      "en": "Festival identity",
+      "fr": "Identité du festival"
+    },
+    {
+      "en": "Launch campaign",
+      "fr": "Campagne de lancement"
+    },
+    {
+      "en": "Posters",
+      "fr": "Affiches"
+    },
+    {
+      "en": "Event materials",
+      "fr": "Supports d’événement"
+    }
+  ],
+  "sections": [
+    {
+      "type": "text",
+      "tone": "own",
+      "title": {
+        "en": "The brief",
+        "fr": "Le mandat"
+      },
+      "body": {
+        "en": "Give a brand new arts program its identity, launch it to the world, and make the festival exciting to walk into.",
+        "fr": "Donner une identité à un tout nouveau programme artistique, le lancer dans le monde et créer un festival où l’on a envie d’entrer."
+      },
+      "more": {
+        "en": "Jubilee Arts celebrates the artistic skills and cultural traditions of communities around the globe. The International Arts Festival in Lisbon was its very first event.",
+        "fr": "Jubilee Arts célèbre les talents artistiques et les traditions culturelles de communautés du monde entier. L’International Arts Festival de Lisbonne en a été le tout premier événement."
+      }
+    },
+    {
+      "type": "numbers",
+      "tone": "dark",
+      "items": [
+        {
+          "number": 10000,
+          "label": {
+            "en": "artists",
+            "fr": "artistes"
+          }
+        },
+        {
+          "number": 49,
+          "label": {
+            "en": "countries",
+            "fr": "pays"
+          }
+        },
+        {
+          "number": 14,
+          "label": {
+            "en": "categories",
+            "fr": "catégories"
+          }
+        }
+      ]
+    },
+    {
+      "type": "words",
+      "tone": "red",
+      "items": [
+        {
+          "en": "Painting",
+          "fr": "Peinture"
+        },
+        {
+          "en": "Architecture",
+          "fr": "Architecture"
+        },
+        {
+          "en": "Filmmaking",
+          "fr": "Cinéma"
+        },
+        {
+          "en": "Dance",
+          "fr": "Danse"
+        },
+        {
+          "en": "Music",
+          "fr": "Musique"
+        }
+      ]
+    },
+    {
+      "type": "posters",
+      "tone": "own",
+      "title": {
+        "en": "Three events, one festival",
+        "fr": "Trois événements, un festival"
+      },
+      "body": {
+        "en": "Each main event needed its own voice and its own materials, and all three had to read as one festival.",
+        "fr": "Chaque grand événement avait besoin de sa voix et de ses supports, et les trois devaient former un seul festival."
+      },
+      "event": {
+        "en": "International Arts Festival",
+        "fr": "International Arts Festival"
+      },
+      "items": [
+        {
+          "art": "talent",
+          "label": {
+            "en": "Talent Showcase",
+            "fr": "Concours de talents"
+          }
+        },
+        {
+          "art": "film",
+          "label": {
+            "en": "Film Festival",
+            "fr": "Festival de films"
+          }
+        },
+        {
+          "art": "gallery",
+          "label": {
+            "en": "Art Gallery",
+            "fr": "Galerie d’art"
+          }
+        }
+      ]
+    },
+    {
+      "type": "picture",
+      "tone": "own",
+      "picture": "/img/jubilee-2.jpg"
+    },
+    {
+      "type": "chapters",
+      "tone": "dark",
+      "title": {
+        "en": "Made between time zones",
+        "fr": "Créé entre les fuseaux horaires"
+      },
+      "picture": "/img/jubilee-3.jpg",
+      "items": [
+        {
+          "title": {
+            "en": "Beside the main logo",
+            "fr": "À côté du logo principal"
+          },
+          "text": {
+            "en": "The festival identity was made to sit next to the Jubilee Arts logo, so the two always read together.",
+            "fr": "L’identité du festival a été conçue pour accompagner le logo de Jubilee Arts, pour que les deux se lisent toujours ensemble."
+          }
+        },
+        {
+          "title": {
+            "en": "A launch for the whole world",
+            "fr": "Un lancement mondial"
+          },
+          "text": {
+            "en": "The first campaign introduced Jubilee Arts to a global audience, online and in print.",
+            "fr": "La première campagne a présenté Jubilee Arts à un public international, en ligne et sur papier."
+          }
+        },
+        {
+          "title": {
+            "en": "On the ground in Lisbon",
+            "fr": "Sur place à Lisbonne"
+          },
+          "text": {
+            "en": "We worked with a global communications team, the marketing team in Lisbon, and suppliers in and around the city.",
+            "fr": "Nous avons travaillé avec une équipe de communication mondiale, l’équipe marketing de Lisbonne et des fournisseurs de la région."
+          }
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "tone": "own",
+      "left": "/img/jubilee-3.jpg",
+      "right": "/img/jubilee.jpg",
+      "title": {
+        "en": "From screen to street",
+        "fr": "De l’écran à la rue"
+      },
+      "body": {
+        "en": "Posters, event materials and social media were made together, to give visitors an exciting experience from the first post to the last room.",
+        "fr": "Affiches, supports d’événement et réseaux sociaux ont été créés ensemble, pour offrir aux visiteurs une belle expérience du premier message à la dernière salle."
+      }
+    }
+  ]
+}

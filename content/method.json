@@ -1,0 +1,114 @@
+{
+  "intro": {
+    "en": "Four stages, one turn of the clock, and a handpicked team beside you all the way round.",
+    "fr": "Quatre étapes, un tour d’horloge, et une équipe choisie pour vous à vos côtés du début à la fin."
+  },
+  "stages": [
+    {
+      "title": {
+        "en": "Strategy",
+        "fr": "Stratégie"
+      },
+      "text": {
+        "en": "We start with your goals and your audience, then agree on the story you need to tell.",
+        "fr": "Nous partons de vos objectifs et de votre public, puis nous choisissons ensemble l’histoire à raconter."
+      }
+    },
+    {
+      "title": {
+        "en": "Design",
+        "fr": "Design"
+      },
+      "text": {
+        "en": "We share ideas as a group, pick the strongest one, and shape the identity, pages or event around it.",
+        "fr": "Nous partageons nos idées en groupe, gardons la plus forte et construisons l’identité, les pages ou l’événement autour d’elle."
+      }
+    },
+    {
+      "title": {
+        "en": "Build",
+        "fr": "Création"
+      },
+      "text": {
+        "en": "Our developers, writers and media team make it real, with one project manager keeping everything on track.",
+        "fr": "Nos développeurs, nos rédacteurs et notre équipe média lui donnent vie, avec un seul gestionnaire de projet pour garder le cap."
+      }
+    },
+    {
+      "title": {
+        "en": "Launch",
+        "fr": "Lancement"
+      },
+      "text": {
+        "en": "Everything is checked for quality before it goes out. Then we put it in front of the right people.",
+        "fr": "Tout est vérifié avant la mise en ligne. Ensuite, nous le présentons aux bonnes personnes."
+      }
+    }
+  ],
+  "principlesTitle": {
+    "en": "What we hold to",
+    "fr": "Ce qui nous guide"
+  },
+  "principles": [
+    {
+      "title": {
+        "en": "Design matters",
+        "fr": "Le design compte"
+      },
+      "text": {
+        "en": "It is in the chair you sit on and the phone in your hand. Good design can also be a force for good.",
+        "fr": "Il est dans la chaise où vous êtes assis et dans le téléphone que vous tenez. Il peut aussi faire du bien."
+      }
+    },
+    {
+      "title": {
+        "en": "Share ideas early",
+        "fr": "Partager tôt ses idées"
+      },
+      "text": {
+        "en": "The best ones come from putting people around a table and talking.",
+        "fr": "Les meilleures naissent quand on s’assoit autour d’une table pour parler."
+      }
+    },
+    {
+      "title": {
+        "en": "Keep it simple",
+        "fr": "Rester simple"
+      },
+      "text": {
+        "en": "A clear idea, done well, beats a complicated one.",
+        "fr": "Une idée claire, bien réalisée, vaut mieux qu’une idée compliquée."
+      }
+    },
+    {
+      "title": {
+        "en": "Global but local",
+        "fr": "Mondial et local"
+      },
+      "text": {
+        "en": "Specialists from around the world, led by a core team in Montreal.",
+        "fr": "Des spécialistes du monde entier, guidés par une équipe centrale à Montréal."
+      }
+    },
+    {
+      "title": {
+        "en": "Care about details",
+        "fr": "Soigner les détails"
+      },
+      "text": {
+        "en": "Neat work and full quality checks, even when the deadline is close.",
+        "fr": "Un travail net et des contrôles complets, même quand l’échéance approche."
+      }
+    },
+    {
+      "title": {
+        "en": "Give something back",
+        "fr": "Redonner"
+      },
+      "text": {
+        "en": "Every year we offer creative services to non-profits, including The World Partnership Golf.",
+        "fr": "Chaque année, nous offrons des services créatifs à des organismes, dont The World Partnership Golf."
+      }
+    }
+  ]
+}

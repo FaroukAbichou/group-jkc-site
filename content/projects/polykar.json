@@ -1,0 +1,207 @@
+{
+  "address": "polykar",
+  "order": 20,
+  "visible": true,
+  "illustrations": true,
+  "theme": "black",
+  "name": {
+    "en": "Polykar",
+    "fr": "Polykar"
+  },
+  "client": {
+    "en": "La Fondation Polykar",
+    "fr": "La Fondation Polykar"
+  },
+  "kind": {
+    "en": "Brand identity and website",
+    "fr": "Identité de marque et site web"
+  },
+  "where": {
+    "en": "2021",
+    "fr": "2021"
+  },
+  "cover": "/img/polykar.jpg",
+  "coverAlt": {
+    "en": "",
+    "fr": ""
+  },
+  "summary": {
+    "en": "The foundation funds community projects around the world. We gave it an identity of its own, and a brochure and website that show donors what their support makes possible.",
+    "fr": "La fondation finance des projets communautaires partout dans le monde. Nous lui avons donné sa propre identité, ainsi qu’une brochure et un site qui montrent aux donateurs ce que leur soutien rend possible."
+  },
+  "work": [
+    {
+      "en": "Brand identity",
+      "fr": "Identité de marque"
+    },
+    {
+      "en": "Website",
+      "fr": "Site web"
+    },
+    {
+      "en": "Print brochure",
+      "fr": "Brochure imprimée"
+    },
+    {
+      "en": "E-brochure",
+      "fr": "Brochure numérique"
+    }
+  ],
+  "sections": [
+    {
+      "type": "text",
+      "tone": "own",
+      "title": {
+        "en": "The brief",
+        "fr": "Le mandat"
+      },
+      "body": {
+        "en": "Show donors what their support is worth, in a brochure that works just as well in the hand as on a screen.",
+        "fr": "Montrer aux donateurs la valeur de leur soutien, dans une brochure aussi efficace en main qu’à l’écran."
+      },
+      "more": {
+        "en": "Polykar has backed community projects around the world for decades. The foundation gives that work a name of its own, and the brochure is part of how it raises funds.",
+        "fr": "Polykar appuie des projets communautaires partout dans le monde depuis des décennies. La fondation donne à ce travail un nom bien à lui, et la brochure fait partie de sa stratégie de collecte de fonds."
+      }
+    },
+    {
+      "type": "numbers",
+      "tone": "light",
+      "items": [
+        {
+          "number": 30,
+          "suffix": "+",
+          "label": {
+            "en": "years of support for community projects",
+            "fr": "ans de soutien à des projets communautaires"
+          }
+        },
+        {
+          "number": 4,
+          "label": {
+            "en": "pieces: identity, website, print brochure and e-brochure",
+            "fr": "pièces : identité, site, brochure imprimée et brochure numérique"
+          }
+        }
+      ]
+    },
+    {
+      "type": "brochure",
+      "tone": "own",
+      "title": {
+        "en": "A story that unfolds",
+        "fr": "Une histoire qui se déplie"
+      },
+      "body": {
+        "en": "The print brochure explains where support goes and why it matters. The e-brochure brings the same story to the screen.",
+        "fr": "La brochure imprimée explique où va le soutien et pourquoi il compte. La version numérique raconte la même histoire à l’écran."
+      },
+      "cover": {
+        "en": "La Fondation Polykar",
+        "fr": "La Fondation Polykar"
+      },
+      "picture": "/img/polykar-3.jpg",
+      "leftPage": {
+        "en": "Where support goes",
+        "fr": "Où va le soutien"
+      },
+      "rightPage": {
+        "en": "Why it matters",
+        "fr": "Pourquoi il compte"
+      }
+    },
+    {
+      "type": "picture",
+      "tone": "own",
+      "picture": "/img/polykar-2.jpg"
+    },
+    {
+      "type": "chapters",
+      "tone": "light",
+      "title": {
+        "en": "One identity, four places",
+        "fr": "Une identité, quatre endroits"
+      },
+      "picture": "/img/polykar.jpg",
+      "items": [
+        {
+          "title": {
+            "en": "Identity",
+            "fr": "Identité"
+          },
+          "text": {
+            "en": "A name and a look that belong to the foundation itself.",
+            "fr": "Un nom et un style qui appartiennent à la fondation."
+          }
+        },
+        {
+          "title": {
+            "en": "Stationery",
+            "fr": "Papeterie"
+          },
+          "text": {
+            "en": "Letters and cards that carry the identity into everyday contact with partners and donors.",
+            "fr": "Des lettres et des cartes qui portent l’identité dans les échanges quotidiens avec les partenaires et les donateurs."
+          }
+        },
+        {
+          "title": {
+            "en": "Brochure",
+            "fr": "Brochure"
+          },
+          "text": {
+            "en": "One story in two formats, printed and digital, made for conversations about giving.",
+            "fr": "Une seule histoire en deux formats, imprimé et numérique, pour parler du don."
+          }
+        },
+        {
+          "title": {
+            "en": "Website",
+            "fr": "Site web"
+          },
+          "text": {
+            "en": "A home for the foundation where the same story is open to everyone.",
+            "fr": "Une adresse pour la fondation, où la même histoire est ouverte à tous."
+          }
+        }
+      ]
+    },
+    {
+      "type": "browser",
+      "tone": "own",
+      "layout": "site",
+      "url": "La Fondation Polykar",
+      "title": {
+        "en": "The story, online",
+        "fr": "L’histoire, en ligne"
+      },
+      "body": {
+        "en": "A place where anyone can find the foundation, see what it supports and learn how to help.",
+        "fr": "Un endroit où chacun peut découvrir la fondation, voir ce qu’elle soutient et apprendre comment aider."
+      },
+      "name": {
+        "en": "La Fondation Polykar",
+        "fr": "La Fondation Polykar"
+      },
+      "menu": [
+        {
+          "en": "Foundation",
+          "fr": "Fondation"
+        },
+        {
+          "en": "Projects",
+          "fr": "Projets"
+        },
+        {
+          "en": "Give",
+          "fr": "Donner"
+        }
+      ],
+      "picture": "/img/polykar-2.jpg",
+      "head": {
+        "en": "What support makes possible",
+        "fr": "Ce que le soutien rend possible"
+      }
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "address": "serafino",
+  "order": 50,
+  "visible": true,
+  "illustrations": true,
+  "theme": "red",
+  "name": {
+    "en": "Serafino",
+    "fr": "Serafino"
+  },
+  "client": {
+    "en": "Serafino",
+    "fr": "Serafino"
+  },
+  "kind": {
+    "en": "Website and online shop",
+    "fr": "Site web et boutique en ligne"
+  },
+  "where": {
+    "en": "Montreal",
+    "fr": "Montréal"
+  },
+  "cover": "/img/serafino.jpg",
+  "coverAlt": {
+    "en": "",
+    "fr": ""
+  },
+  "summary": {
+    "en": "Serafino has made fine jewelry in Montreal since 1999. We redesigned its website and added a shop where every piece gets a space of its own.",
+    "fr": "Serafino crée des bijoux d’art à Montréal depuis 1999. Nous avons repensé son site et ajouté une boutique où chaque pièce a son propre espace."
+  },
+  "work": [
+    {
+      "en": "Website redesign",
+      "fr": "Refonte du site"
+    },
+    {
+      "en": "Online shop",
+      "fr": "Boutique en ligne"
+    }
+  ],
+  "sections": [
+    {
+      "type": "text",
+      "tone": "own",
+      "title": {
+        "en": "The brief",
+        "fr": "Le mandat"
+      },
+      "body": {
+        "en": "Redesign the website of a fine jewelry studio, and add a shop where each piece can hold the room by itself.",
+        "fr": "Repenser le site d’un studio de joaillerie et y ajouter une boutique où chaque pièce peut occuper toute la place."
+      },
+      "more": {
+        "en": "Serafino opened in Montreal in 1999. The studio makes original, custom and collected jewelry.",
+        "fr": "Serafino a ouvert à Montréal en 1999. Le studio propose des bijoux originaux, sur mesure et de collection."
+      }
+    },
+    {
+      "type": "reveal",
+      "tone": "own",
+      "picture": "/img/serafino-2.jpg",
+      "title": {
+        "en": "One piece at a time",
+        "fr": "Une pièce à la fois"
+      }
+    },
+    {
+      "type": "swatches",
+      "tone": "dark",
+      "title": {
+        "en": "Made from",
+        "fr": "Les matières"
+      },
+      "body": {
+        "en": "The studio works in precious metals, set with fine gems or pearls.",
+        "fr": "Le studio travaille les métaux précieux, sertis de pierres fines ou de perles."
+      },
+      "items": [
+        {
+          "art": "gold",
+          "label": {
+            "en": "Gold",
+            "fr": "Or"
+          }
+        },
+        {
+          "art": "silver",
+          "label": {
+            "en": "Silver",
+            "fr": "Argent"
+          }
+        },
+        {
+          "art": "platinum",
+          "label": {
+            "en": "Platinum",
+            "fr": "Platine"
+          }
+        },
+        {
+          "art": "gem",
+          "label": {
+            "en": "Fine gems",
+            "fr": "Pierres fines"
+          }
+        },
+        {
+          "art": "pearl",
+          "label": {
+            "en": "Pearls",
+            "fr": "Perles"
+          }
+        }
+      ]
+    },
+    {
+      "type": "browser",
+      "tone": "light",
+      "layout": "shop",
+      "url": "serafino.ca",
+      "title": {
+        "en": "A shop with room to breathe",
+        "fr": "Une boutique qui respire"
+      },
+      "body": {
+        "en": "Every piece gets a space of its own, with nothing beside it competing for attention.",
+        "fr": "Chaque pièce a son propre espace, sans rien à côté pour détourner le regard."
+      },
+      "name": {
+        "en": "Serafino",
+        "fr": "Serafino"
+      },
+      "menu": [
+        {
+          "en": "Rings",
+          "fr": "Bagues"
+        },
+        {
+          "en": "Necklaces",
+          "fr": "Colliers"
+        },
+        {
+          "en": "Custom",
+          "fr": "Sur mesure"
+        }
+      ],
+      "picture": "/img/serafino.jpg",
+      "head": {
+        "en": "The collection",
+        "fr": "La collection"
+      },
+      "secondPicture": "/img/serafino-3.jpg"
+    },
+    {
+      "type": "pair",
+      "tone": "own",
+      "left": "/img/serafino-3.jpg",
+      "right": "/img/serafino.jpg",
+      "title": {
+        "en": "Seen on people",
+        "fr": "Vus sur des personnes"
+      },
+      "body": {
+        "en": "Jewelry changes when somebody wears it. So the site keeps a separate space for photographs of women wearing the pieces.",
+        "fr": "Un bijou change quand quelqu’un le porte. Le site garde donc un espace à part pour des photos de femmes qui portent les pièces."
+      }
+    },
+    {
+      "type": "picture",
+      "tone": "own",
+      "picture": "/img/serafino-2.jpg"
+    }
+  ]
+}

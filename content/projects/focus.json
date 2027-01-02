@@ -1,0 +1,201 @@
+{
+  "address": "focus",
+  "order": 10,
+  "visible": true,
+  "illustrations": true,
+  "theme": "paper",
+  "name": {
+    "en": "Focus USA",
+    "fr": "Focus USA"
+  },
+  "client": {
+    "en": "Focus Humanitarian Assistance USA",
+    "fr": "Focus Humanitarian Assistance USA"
+  },
+  "kind": {
+    "en": "Brand, website and campaigns",
+    "fr": "Marque, site web et campagnes"
+  },
+  "where": {
+    "en": "2021",
+    "fr": "2021"
+  },
+  "cover": "/img/focus.jpg",
+  "coverAlt": {
+    "en": "",
+    "fr": ""
+  },
+  "summary": {
+    "en": "Focus helps communities prepare for disasters and recover from them. We reviewed how it communicates, set a new strategy, and rebuilt the identity and website around it.",
+    "fr": "Focus aide les communautés à se préparer aux catastrophes et à s’en relever. Nous avons évalué ses communications, défini une nouvelle stratégie, puis repensé son identité et son site."
+  },
+  "work": [
+    {
+      "en": "Communication audit",
+      "fr": "Audit de communication"
+    },
+    {
+      "en": "Communication strategy",
+      "fr": "Stratégie de communication"
+    },
+    {
+      "en": "Brand identity",
+      "fr": "Identité de marque"
+    },
+    {
+      "en": "Website",
+      "fr": "Site web"
+    },
+    {
+      "en": "Social media and newsletters",
+      "fr": "Réseaux sociaux et infolettres"
+    },
+    {
+      "en": "Preparedness videos",
+      "fr": "Vidéos de prévention"
+    }
+  ],
+  "sections": [
+    {
+      "type": "text",
+      "tone": "own",
+      "title": {
+        "en": "The brief",
+        "fr": "Le mandat"
+      },
+      "body": {
+        "en": "Bring the Focus USA brand up to date for an audience that keeps changing, help it raise funds, and stay true to why it exists.",
+        "fr": "Actualiser la marque Focus USA pour un public qui change sans cesse, soutenir ses collectes de fonds et rester fidèle à sa raison d’être."
+      },
+      "more": {
+        "en": "Focus was founded in 1995 and is an affiliate of the Aga Khan Development Network. It brings aid after a disaster, stays through the recovery, and helps vulnerable communities, including in the United States, get ready for the next one.",
+        "fr": "Fondé en 1995, Focus est affilié au Réseau Aga Khan de développement. L’organisme apporte de l’aide après une catastrophe, reste présent pendant le rétablissement et aide les communautés vulnérables, y compris aux États-Unis, à se préparer à la suivante."
+      }
+    },
+    {
+      "type": "picture",
+      "tone": "own",
+      "picture": "/img/focus-2.jpg"
+    },
+    {
+      "type": "chapters",
+      "tone": "dark",
+      "title": {
+        "en": "From audit to everyday use",
+        "fr": "De l’audit au quotidien"
+      },
+      "picture": "/img/focus-3.jpg",
+      "items": [
+        {
+          "title": {
+            "en": "Communication audit",
+            "fr": "Audit de communication"
+          },
+          "text": {
+            "en": "We began with what was already there: how Focus spoke, where, and to whom.",
+            "fr": "Nous avons commencé par l’existant : comment Focus s’exprimait, où et à qui."
+          }
+        },
+        {
+          "title": {
+            "en": "Communication strategy",
+            "fr": "Stratégie de communication"
+          },
+          "text": {
+            "en": "The audit became a plan that ties every message to the mission and to fundraising.",
+            "fr": "L’audit est devenu un plan qui relie chaque message à la mission et aux collectes de fonds."
+          }
+        },
+        {
+          "title": {
+            "en": "Brand identity",
+            "fr": "Identité de marque"
+          },
+          "text": {
+            "en": "A renewed identity and color palette give every piece the same voice, from a flyer to a screen.",
+            "fr": "Une identité et une palette renouvelées donnent la même voix à chaque pièce, du dépliant à l’écran."
+          }
+        },
+        {
+          "title": {
+            "en": "Website, social and newsletters",
+            "fr": "Site, réseaux sociaux et infolettres"
+          },
+          "text": {
+            "en": "The identity then moved into the places where supporters meet Focus most often.",
+            "fr": "L’identité a ensuite rejoint les lieux où les donateurs croisent Focus le plus souvent."
+          }
+        }
+      ]
+    },
+    {
+      "type": "rail",
+      "tone": "own",
+      "title": {
+        "en": "Ready before it happens",
+        "fr": "Prêts avant qu’il ne soit trop tard"
+      },
+      "body": {
+        "en": "A series of disaster preparedness videos and public service announcements, each about one kind of emergency.",
+        "fr": "Une série de vidéos de prévention et de messages d’intérêt public, chacun consacré à un type d’urgence."
+      },
+      "items": [
+        {
+          "art": "fire",
+          "label": {
+            "en": "Wildfire",
+            "fr": "Feu de forêt"
+          }
+        },
+        {
+          "art": "tornado",
+          "label": {
+            "en": "Tornado",
+            "fr": "Tornade"
+          }
+        },
+        {
+          "art": "quake",
+          "label": {
+            "en": "Earthquake",
+            "fr": "Séisme"
+          }
+        },
+        {
+          "art": "hurricane",
+          "label": {
+            "en": "Hurricane",
+            "fr": "Ouragan"
+          }
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "tone": "red",
+      "words": {
+        "en": "Our design and communication standards advanced manyfold.",
+        "fr": "La qualité de notre design et de nos communications a fait un bond énorme."
+      },
+      "who": "Sul Paperwalla",
+      "role": {
+        "en": "Volunteer board member, Focus USA",
+        "fr": "Membre bénévole du conseil, Focus USA. Traduit de l’anglais."
+      }
+    },
+    {
+      "type": "pair",
+      "tone": "own",
+      "left": "/img/focus.jpg",
+      "right": "/img/focus-3.jpg",
+      "title": {
+        "en": "One system, many hands",
+        "fr": "Un système, plusieurs mains"
+      },
+      "body": {
+        "en": "Staff and volunteers use the brand every day, so it had to be easy to understand and simple to apply.",
+        "fr": "Le personnel et les bénévoles utilisent la marque chaque jour. Elle devait donc être facile à comprendre et simple à appliquer."
+      }
+    }
+  ]
+}
