@@ -31,9 +31,8 @@ The person who owns the GitHub repository does this.
 ## 4. Move the repository to the client
 
 1. On GitHub, open **Settings > General > Transfer ownership**.
-2. Change the two links in `public/edit/index.html` to the new owner's name.
-3. Repeat part 1 with the new owner's account.
-4. If the site is not on its own domain yet, its address changes with the owner. Update **Address of this website**.
+2. Repeat part 1 with the new owner's account.
+3. If the site is not on its own domain yet, its address changes with the owner. Update **Address of this website**.
 
 ## What the site depends on
 

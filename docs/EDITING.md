@@ -6,6 +6,7 @@ You do not need to know any code. You fill in forms, press **Save**, and the web
 
 1. Go to the website address and add `edit/` at the end.
 2. Sign in with the email address that was invited.
+3. Open the website project.
 
 On the left you will find **Projects**, **Agency page**, **Method page** and **Settings and contact**.
 
