@@ -60,4 +60,5 @@ p { font-weight: 400 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important }
   .rv { opacity: 1; transform: none }
+  [data-p] { --p: .5 }
 }

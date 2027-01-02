@@ -1,9 +1,12 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useSite } from '../stores/site'
+import { stories } from '../content/stories'
+import StorySections from './story/StorySections.vue'
 const site = useSite()
 const p = computed(() => site.t.projects[site.current]!)
 const n = computed(() => site.t.projects[(site.current + 1) % site.t.projects.length]!)
+const story = computed(() => stories[site.locale][p.value.id] ?? [])
 </script>
 
 <template>
@@ -17,7 +20,8 @@ const n = computed(() => site.t.projects[(site.current + 1) % site.t.projects.le
       <div><dt class="m">{{ site.ui.place }}</dt><dd>{{ p.where }}</dd></div>
       <div><dt class="m">{{ site.ui.did }}</dt><dd v-for="d in p.did" :key="d">{{ d }}</dd></div>
     </dl>
-    <div id="second"><img :src="`img/${p.id}-2.jpg`" alt=""></div>
+    <StorySections :id="p.id" :sections="story" />
+    <p class="m stand">{{ site.ui.stand }}</p>
     <button id="next" class="big" :style="{ background: n.bg, color: n.ink }"><small>{{ site.ui.next }}</small>{{ n.name }}</button>
   </div></section>
 </template>
@@ -28,15 +32,13 @@ const n = computed(() => site.t.projects[(site.current + 1) % site.t.projects.le
 #hero { height: 100svh; position: relative; overflow: hidden }
 #hero img { --s: max(100vw, 100svh); position: absolute; left: calc(50% - var(--s) / 2); top: calc(50% - var(--s) / 2); width: var(--s); height: var(--s); max-width: none; object-fit: cover }
 .copy { padding-block: clamp(48px, 6vw, 110px) clamp(56px, 7vw, 130px); align-items: start; row-gap: 28px }
-h2 { grid-column: 1 / 6; font-size: clamp(46px, 6vw, 112px); line-height: 1; letter-spacing: -.055em; margin-left: -.04em }
+.copy h2 { grid-column: 1 / 6; font-size: clamp(46px, 6vw, 112px); line-height: 1; letter-spacing: -.055em; margin-left: -.04em }
 .copy p { grid-column: 6 / 12; font-size: clamp(21px, 2.3vw, 40px); line-height: 1.24; letter-spacing: -.025em; font-weight: 500 }
 .facts { padding-bottom: clamp(56px, 7vw, 130px); row-gap: 28px }
 .facts div { grid-column: span 3; border-top: 1px solid color-mix(in srgb, var(--i) 28%, transparent); padding-top: 12px }
-dt { margin-bottom: 14px } dd { line-height: 1.4; font-weight: 400 }
-#second { aspect-ratio: 16 / 9; overflow: hidden }
-#second img { display: block; width: 100%; height: 118%; margin-top: -4%; object-fit: cover; will-change: transform }
+.facts dt { margin-bottom: 14px } .facts dd { line-height: 1.4; font-weight: 400 }
+.stand { padding: 22px var(--pad); background: var(--black); color: #f3f2ef }
 @media (max-width: 833px) {
-  h2, .copy p { grid-column: 1 / -1 }
-  #second { aspect-ratio: 4 / 5 }
+  .copy h2, .copy p { grid-column: 1 / -1 }
 }
 </style>

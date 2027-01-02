@@ -43,7 +43,8 @@ export const site: Record<Locale, SiteText> = {
       principles: 'What we hold to',
       start: 'Start a project', contactPage: 'Contact page', website: 'Website', email: 'Email', emailTodo: 'Add your address here',
       copy: 'Copy', copied: 'Copied', select: 'Select to copy', montreal: 'Montreal, Canada', toronto: 'Toronto, Canada', now: 'Local time in our studios',
-      offices: 'Group JKC, Montreal and Toronto', draft: 'Concept redesign, not the official site. Stand-in pictures.',
+      offices: 'Group JKC, Montreal and Toronto', stand: 'The pictures, icons, posters and page previews in this story are illustrations, not the original work.', prevItem: 'Previous', nextItem: 'Next',
+      draft: 'Concept redesign, not the official site. Stand-in pictures.',
     },
     projects: [
       project('focus', 'Focus USA', 'Focus Humanitarian Assistance USA', 'Brand, website and campaigns', '2021',
@@ -106,7 +107,8 @@ export const site: Record<Locale, SiteText> = {
       principles: 'Ce qui nous guide',
       start: 'Démarrer un projet', contactPage: 'Page de contact', website: 'Site web', email: 'Courriel', emailTodo: 'Ajoutez votre adresse ici',
       copy: 'Copier', copied: 'Copié', select: 'Sélectionnez pour copier', montreal: 'Montréal, Canada', toronto: 'Toronto, Canada', now: 'L’heure dans nos studios',
-      offices: 'Group JKC, Montréal et Toronto', draft: 'Maquette conceptuelle, pas le site officiel. Images provisoires.',
+      offices: 'Group JKC, Montréal et Toronto', stand: 'Les images, icônes, affiches et aperçus de pages de ce projet sont des illustrations, pas le travail original.', prevItem: 'Précédent', nextItem: 'Suivant',
+      draft: 'Maquette conceptuelle, pas le site officiel. Images provisoires.',
     },
     projects: [
       project('focus', 'Focus USA', 'Focus Humanitarian Assistance USA', 'Marque, site web et campagnes', '2021',

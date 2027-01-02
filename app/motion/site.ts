@@ -191,7 +191,7 @@ export function startSite({ gsap, Lenis, text, onProject, onRoll }: Hooks) {
   function swapProject(i: number) {
     const pg = $('#page')
     gsap.to(pg, { opacity: 0, duration: calm ? 0 : 0.35, overwrite: true, onComplete: () => {
-      jump(i); onProject(i); pg.scrollTop = 0; lenis?.scrollTo(0, { immediate: true })
+      jump(i); showProject(i); pg.scrollTop = 0; lenis?.scrollTo(0, { immediate: true })
       gsap.to(pg, { opacity: 1, duration: calm ? 0 : 0.5 })
       pg.querySelector('.x').focus({ preventScroll: true })
     } })
@@ -232,10 +232,22 @@ export function startSite({ gsap, Lenis, text, onProject, onRoll }: Hooks) {
   const secs = ['agency', 'method']
   const seen = [...secs, 'contact', 'page'].map(id => {
     const el = $('#' + id)
-    const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); o.unobserve(e.target) } }), { root: el, rootMargin: '0px 0px -8% 0px' })
-    all('.rv', el).forEach((n: any) => o.observe(n))
-    return o
+    const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); count(e.target); o.unobserve(e.target) } }), { root: el, rootMargin: '0px 0px -8% 0px' })
+    return { el, o }
   })
+  function count(el: any) {
+    if (!el.dataset.count || calm) return
+    const v = { n: 0 }, end = +el.dataset.count
+    gsap.to(v, { n: end, duration: 1.6, ease: 'expo.out', onUpdate: () => { el.textContent = Math.round(v.n).toLocaleString(el.dataset.lang) } })
+  }
+  // case studies are drawn when they open, so look again for what should animate
+  let moving: any[] = []
+  function scan() {
+    seen.forEach(({ el, o }) => all('.rv:not(.on), [data-count]:not(.on)', el).forEach(n => o.observe(n)))
+    moving = all('#page [data-p], #page [data-pin]'); lenis?.resize()
+  }
+  const showProject = (i: number) => { onProject(i); requestAnimationFrame(scan) }
+  scan()
   const top = $('#top').style, veil = $('#veil'), contact = $('#contact'), V = { duration: calm ? 0 : 0.45, ease: 'power2.inOut' }
   let covering = false, drawer = false
   const toStart = () => location.hash === '#start'
@@ -282,9 +294,9 @@ export function startSite({ gsap, Lenis, text, onProject, onRoll }: Hooks) {
       if (covering) return
       if (busy?.id === 'page') { if (pi !== shown) swapProject(pi); return }
       if (busy?.id === 'list') { gsap.killTweensOf(L); busy.style.visibility = 'hidden'; busy = null }
-      const arrive = () => { hideIntro(); place(); jump(pi); onProject(pi); openLayer($('#page'), true) }
+      const arrive = () => { hideIntro(); place(); jump(pi); showProject(pi); openLayer($('#page'), true) }
       if (first || calm) { arrive(); return }
-      if (!sec && !intro) { if (pi !== shown) jump(pi); target = cur; vel = rate = 0; onProject(pi); openLayer($('#page')); return }
+      if (!sec && !intro) { if (pi !== shown) jump(pi); target = cur; vel = rate = 0; showProject(pi); openLayer($('#page')); return }
       covering = true
       gsap.to(veil, { autoAlpha: 1, ...V, overwrite: true, onComplete: () => { covering = false; if (projectAt() === pi) arrive(); else route(); gsap.to(veil, { autoAlpha: 0, ...V, delay: 0.05 }) } })
       return
@@ -349,9 +361,11 @@ export function startSite({ gsap, Lenis, text, onProject, onRoll }: Hooks) {
   function pages(t: number, dt: number) {
     lenis?.raf(t * 1000)
     const H = innerHeight
-    if (busy?.id === 'page' && !calm) {
-      const r = $('#second').getBoundingClientRect()
-      if (r.top < H && r.bottom > 0) $('#second img').style.transform = `translateY(${((r.top + r.height / 2) / H - 0.5) * -9}%)`
+    if (busy?.id === 'page' && !calm) for (const el of moving) {
+      const r = el.getBoundingClientRect()
+      if (r.top > H || r.bottom < 0) continue
+      // --p runs from 0 to 1 as a section crosses the screen, or while it is pinned; the CSS does the rest
+      el.style.setProperty('--p', clamp(0, 1, el.dataset.pin === undefined ? (H - r.top) / (H + r.height) : -r.top / (r.height - H)).toFixed(4))
     }
     if (drawer) clockFace()
     if (!sec) return
@@ -380,7 +394,7 @@ export function startSite({ gsap, Lenis, text, onProject, onRoll }: Hooks) {
 
   return {
     /** call after the language changes */
-    refresh() { lines(0); title() },
-    stop() { off.abort(); gsap.ticker.remove(tick); lenis?.destroy(); seen.forEach(o => o.disconnect()); },
+    refresh() { lines(0); title(); scan() },
+    stop() { off.abort(); gsap.ticker.remove(tick); lenis?.destroy(); seen.forEach(({ o }) => o.disconnect()); },
   }
 }
